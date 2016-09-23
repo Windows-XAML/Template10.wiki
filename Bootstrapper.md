@@ -1,17 +1,17 @@
 #Table of Contents
 
-1. (Introduction)[#introduction]
-1. (Properties, methods and overrides)[#properties-methods-and-overrides]
-1. (Splash page)[#splash-page]
-1. (Root frame)[#root-frame]
-1. (Navigation service)[#navigation-service]
-1. (Activation paths)[#activation-paths]
-1. (Suspension management)[#suspension-management]
-1. (Window wrapper)[#window-wrapper]
-1. (Window created)[#window-created]
-1. (Dispatcher wrapper)[#dispatcher-wrapper]
-1. (Modal dialog)[#modal-dialog]
-1. (Dependency injection)[#dependency-injection]
+1. [Introduction](#introduction)
+1. [Properties, methods and overrides](#properties-methods-and-overrides)
+1. [Splash page](#splash-page)
+1. [Root frame](#root-frame)
+1. [Navigation service](#navigation-service)
+1. [Activation paths](#activation-paths)
+1. [Suspension management](#suspension-management)
+1. [Window wrapper](#window-wrapper)
+1. [Window created](#window-created)
+1. [Dispatcher wrapper](#dispatcher-wrapper)
+1. [Modal dialog](#modal-dialog)
+1. [Dependency injection](#dependency-injection)
 
 #Introduction
 Bootstrapper (Library/Common/Bootstrapper.cs) is responsible for the core capabilities of Template 10. It derives from Application, and is implemented in your app in the App.xaml/App.xaml.cs files. 
