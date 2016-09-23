@@ -252,7 +252,7 @@ invoked by a behavior, it will evaluate the condition and invoke child actions i
 The intent of the `FocusAction` is to call `Control.Focus()` on some referenced control. When invoked by
 a behavior, it will call Focus() and ignore if it succeed or not.
 > This is valuable in situations like Page.Load, focusing on the first element. It can also change the focus when
-used in conjunction with (`KeyBehavior`)[#keybehavior].
+used in conjunction with `KeyBehavior`.
 
 ####Syntax
 ````XAML
