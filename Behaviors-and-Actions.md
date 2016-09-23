@@ -1,20 +1,20 @@
 #Table of Contents
 
-1. (What is a XAML Behavior?)[#what-is-a-xaml-behavior]
-1. (`EllipsisBehavior`)[#ellipsisbehavior]
-1. (`NavButtonBehavior`)[#navbuttonbehavior]
-1. (`DeviceDispositionBehavior`)[#devicedispositionbehavior]
-1. (`BackButtonBehavior`)[#backbuttonbehavior]
-1. (`TextBoxEnterKeyBehavior`)[#textboxenterkeybehavior]
-1. (`KeyBehavior`)[#keybehavior]
-1. (What is a XAML Action?)[#what-is-a-xaml-action]
-1. (`CloseFlyoutAction`)[#closeflyoutaction]
-1. (`ConditionalAction`)[#conditionalaction]
-1. (`FocusAction`)[#focusaction]
-1. (`OpenFlyoutAction`)[#openflyoutaction]
-1. (`TimeoutAction`)[#timeoutaction]
-1. (`MessageDialogAction`)[#messagedialogaction]
-1. (`NavToPageAction`)[#navtopageaction]
+1. [What is a XAML Behavior?](#what-is-a-xaml-behavior)
+1. [`EllipsisBehavior`](#ellipsisbehavior)
+1. [`NavButtonBehavior`](#navbuttonbehavior)
+1. [`DeviceDispositionBehavior`](#devicedispositionbehavior)
+1. [`BackButtonBehavior`](#backbuttonbehavior)
+1. [`TextBoxEnterKeyBehavior`](#textboxenterkeybehavior)
+1. [`KeyBehavior`](#keybehavior)
+1. [What is a XAML Action?](#what-is-a-xaml-action)
+1. [`CloseFlyoutAction`](#closeflyoutaction)
+1. [`ConditionalAction`](#conditionalaction)
+1. [`FocusAction`](#focusaction)
+1. [`OpenFlyoutAction`](#openflyoutaction)
+1. [`TimeoutAction`](#timeoutaction)
+1. [`MessageDialogAction`](#messagedialogaction)
+1. [`NavToPageAction`](#navtopageaction)
 
 #What is a XAML Behavior?
 A XAML behavior is typically, though not necessarily, responsible for listening for a preconfigured or manually configured event.
