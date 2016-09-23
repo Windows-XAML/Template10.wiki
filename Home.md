@@ -1,23 +1,10 @@
-# Table of contents
+#Table of contents
 
-1. [Template 10 Documentation](#template-10-documentation)
 1. [What is Template 10?](#what-is-template-10)
+1. [Template 10 Documentation](#template-10-documentation)
+1. [Template 10 Philosophy and Other Information](#template-10-philosophy-and-other-information)
 1. [Is Template 10 right for me?](#is-template-10-right-for-me)
 1. [Known Issues with Template10](#known-issues-with-template10)
-
-# Template 10 Documentation 
-
-[Microsoft Virtual Academy Template 10 Training Videos](https://mva.microsoft.com/en-US/training-courses/getting-started-with-template-10-16336)
-
-## Wiki documentation
-
-1. [Behaviors and Actions](https://github.com/Windows-XAML/Template10/wiki/Behaviors-and-Actions)
-1. [Bootstrapper](https://github.com/Windows-XAML/Template10/wiki/Bootstrapper)
-1. [Controls](https://github.com/Windows-XAML/Template10/wiki/Controls)
-1. [Converters](https://github.com/Windows-XAML/Template10/wiki/Converters)
-1. [Navigation Cache](https://github.com/Windows-XAML/Template10/wiki/Navigation-Cache)
-1. [Services](https://github.com/Windows-XAML/Template10/wiki/Services)
-1. [Code Snippets](https://github.com/Windows-XAML/Template10/wiki/Snippets)
 
 #What is Template 10?
 
@@ -37,6 +24,32 @@ Template 10 templates share the Template 10 library in NuGet. This hosts the ser
 
 1. `Template 10 (library)` in NuGet ([link](http://www.nuget.org/packages/Template10/))
 
+#Template 10 Documentation 
+
+[Microsoft Virtual Academy Template 10 Training Videos](https://mva.microsoft.com/en-US/training-courses/getting-started-with-template-10-16336)
+
+##Template 10 Templates
+
+1. [Blank Template](https://github.com/Windows-XAML/Template10/wiki/Blank-Template)
+1. [Minimal Template](https://github.com/Windows-XAML/Template10/wiki/Minimal-Template)
+1. [Hamburger Template](https://github.com/Windows-XAML/Template10/wiki/Hamburger-Template)
+
+##Template 10 Functionality
+
+1. [Behaviors and Actions](https://github.com/Windows-XAML/Template10/wiki/Behaviors-and-Actions)
+1. [Bootstrapper](https://github.com/Windows-XAML/Template10/wiki/Bootstrapper)
+1. [Controls](https://github.com/Windows-XAML/Template10/wiki/Controls)
+1. [Converters](https://github.com/Windows-XAML/Template10/wiki/Converters)
+1. [Navigation Cache](https://github.com/Windows-XAML/Template10/wiki/Navigation-Cache)
+1. [Services](https://github.com/Windows-XAML/Template10/wiki/Services)
+1. [Code Snippets](https://github.com/Windows-XAML/Template10/wiki/Snippets)
+
+##Hints, tips and other useful documentation
+
+1. [Document Encoding](https://github.com/Windows-XAML/Template10/wiki/Document-Encoding)
+1. [Multiple Views](https://github.com/Windows-XAML/Template10/wiki/Multiple-Views)
+
+#Template 10 Philosophy and Other Information
 ##Credit where credit is due
 
 Template 10 is the brainchild of Microsoft Developer Evangelism and was started there. Lots of learnings from Windows 8, including lots from the Pattern's and Practices Prism.StoreApps framework are in the code base.
@@ -66,9 +79,15 @@ The philosophy is this: we want you do it our way unless you want to do it your 
 1. There are [converters](https://github.com/Windows-XAML/Template10/wiki/Converters)
 1. There are MVVM classes (BindableBase, DelegateCommand, and ViewModelBase)
 1. There are utility classes (Template.Utils)
-1. There are project templates (Blank, Minimal)
+1. There are project templates ([Blank](https://github.com/Windows-XAML/Template10/wiki/Blank-Template), [Minimal](https://github.com/Windows-XAML/Template10/wiki/Minimal-Template), [Hamburger](https://github.com/Windows-XAML/Template10/wiki/Hamburger-Template))
 1. There is a [NuGet package](http://nuget.org/packages/template10)
 1. There are samples, many samples!
+
+##Does Template 10 require MVVM?
+
+No. Though it's difficult to imagine any XAML app not using model-view-view-model, there is nothing in Template 10 that requires you to use it. Template 10 is compatible with any MVVM framework.
+
+> To leverage other MVVM frameworks, simply inherit from Template10.Mvvm.ViewModelBase or implement Template10.Services.NavigationService.INavigable. This enables OnNavigatedTo/From in your view-models.
 
 ##Where have I heard about Template 10?
 
@@ -86,12 +105,6 @@ The philosophy is this: we want you do it our way unless you want to do it your 
 5. Internal Microsoft product teams who contribute and advise.
 5. Internal Microsoft platform teams who contribute and advise.
 6. Community developers, like you, who submit pull requests all the time.
-
-##Does Template 10 require MVVM?
-
-No. Though it's difficult to imagine any XAML app not using model-view-view-model, there is nothing in Template 10 that requires you to use it. Template 10 is compatible with any MVVM framework.
-
-> To leverage other MVVM frameworks, simply inherit from Template10.Mvvm.ViewModelBase or implement Template10.Services.NavigationService.INavigable. This enables OnNavigatedTo/From in your view-models.
 
 #Is Template 10 right for me?
 
