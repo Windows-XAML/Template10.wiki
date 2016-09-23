@@ -1,27 +1,31 @@
-##Behaviors
-XAML behaviors are a mechanism to encapsulate code with logic and configuration parameters such that it can then be declared in XAML without requiring code-behind. Most XAML Behaviors have design-time support. They can easily be written in C# and implement the simple interface `IBehavior` and typically contain XAML Actions `IAction`.
+#Table of Contents
 
-###Table of Contents
+1. (What is a XAML Behavior?)[#what-is-a-xaml-behavior]
+1. (`EllipsisBehavior`)[#ellipsisbehavior]
+1. (`NavButtonBehavior`)[#navbuttonbehavior]
+1. (`DeviceDispositionBehavior`)[#devicedispositionbehavior]
+1. (`BackButtonBehavior`)[#backbuttonbehavior]
+1. (`TextBoxEnterKeyBehavior`)[#textboxenterkeybehavior]
+1. (`KeyBehavior`)[#keybehavior]
+1. (What is a XAML Action?)[#what-is-a-xaml-action]
+1. (`CloseFlyoutAction`)[#closeflyoutaction]
+1. (`ConditionalAction`)[#conditionalaction]
+1. (`FocusAction`)[#focusaction]
+1. (`OpenFlyoutAction`)[#openflyoutaction]
+1. (`TimeoutAction`)[#timeoutaction]
+1. (`MessageDialogAction`)[#messagedialogaction]
+1. (`NavToPageAction`)[#navtopageaction]
 
-1. What is a XAML Behavior?
-1. `EllipseBehavior`
-1. `NavButtonBehavior`
-1. `DeviceDispositionBehavior`
-1. `BackButtonBehavior`
-1. `KeyBehavior`
-1. `TextBoxEnterKeyBehavior`
-1. What is a XAML Action?
-1. `CloseFlyoutAction`
-1. `ConditionalAction`
-1. `FocusAction`
-1. `OpenFlyoutAction`
-1. `TimeoutAction`
-1. `MessageDialogAction`
-1. `NavToPageAction`
+#What is a XAML Behavior?
+A XAML behavior is typically, though not necessarily, responsible for listening for a preconfigured or manually configured event.
 
-##XAML Behavior
+XAML behaviors are a mechanism to encapsulate code with logic and configuration parameters such that it can then be
+declared in XAML without requiring code-behind. Most XAML Behaviors have design-time support. They can easily be
+written in C# and implement the simple interface [`IBehavior`](https://msdn.microsoft.com/en-us/library/microsoft.xaml.interactivity.ibehavior(v=vs.120).aspx) and typically contain XAML Actions `IAction`.
 
-A XAML behavior (implementing [IBehavior](https://msdn.microsoft.com/en-us/library/microsoft.xaml.interactivity.ibehavior(v=vs.120).aspx)) is typically, though not necessarily, responsible to listen for an preconfigured or manually configured event. An example of a XAML behavior is the PropertyChangedBehavior (which is native to the framework) which waits for the value of a property to change (using INotifypropertyChanged). XAML behaviors, once triggered, invoke one or more XAML actions - also part of the behavior framework. 
+An example of a XAML behavior is the PropertyChangedBehavior (which is native to the framework) which waits for the
+value of a property to change (using INotifypropertyChanged). XAML behaviors, once triggered, invoke one or more XAML
+actions - also part of the behavior framework. 
 
 ####Syntax
 ````csharp
@@ -55,8 +59,11 @@ public class MyBehavior : DependencyObject, IBehavior
 }
 ````
 
-###EllipsisBehavior
-The intent of the `EllipsisBehavior` is to fix a flaw in the native XAML `CommandBar` control. By default, the ellipsis which is used to show additional elements is always visible, even when not necessary. This behavior allows the developer to specify whether the ellipsis is always `Visible`, `Collapsed` or `Auto` (determines visibility based upon whether there is content present).
+#EllipsisBehavior
+The intent of the `EllipsisBehavior` is to fix a flaw in the native XAML `CommandBar` control. By default, the ellipsis
+which is used to show additional elements is always visible, even when not necessary. This behavior allows the developer
+to specify whether the ellipsis is always `Visible`, `Collapsed` or `Auto` (determines visibility based upon whether
+there is content present).
 > This is valuable when your design requires you to remove the ellipse.
 
 ####Syntax
@@ -69,8 +76,9 @@ The intent of the `EllipsisBehavior` is to fix a flaw in the native XAML `Comman
 </controls:PageHeader>
 ````
 
-###NavButtonBehavior
-The intent of the `NavButtonBehavior` is to add behavior to any native XAML `Button` or `AppBarButton`. Once set to either [ Forward | Back ] then clicking the `Button` will navigate the referenced `Frame` accordingly.
+#NavButtonBehavior
+The intent of the `NavButtonBehavior` is to add behavior to any native XAML `Button` or `AppBarButton`. Once set to
+either [ Forward | Back ] then clicking the `Button` will navigate the referenced `Frame` accordingly.
 > This is valuable when wanting to create navigation buttons.
 
 ####Syntax
@@ -81,10 +89,13 @@ The intent of the `NavButtonBehavior` is to add behavior to any native XAML `But
     </Interactivity:Interaction.Behaviors>
 </AppBarButton>
 ````
-###DeviceDispositionBehavior
-The intent of the `DeviceDispositionBehavior` is to add behavior to any page that should occur on one or more specified device families. **Note:** this behavior is typically added to a top level element as it is listening to system events, (say transitioning to Continuum) rather than element level events.
+#DeviceDispositionBehavior
+The intent of the `DeviceDispositionBehavior` is to add behavior to any page that should occur on one or more
+specified device families. **Note:** this behavior is typically added to a top level element as it is listening
+to system events, (say transitioning to Continuum) rather than element level events.
 
-> This is valuable when you want to change some aspect of your apps behavior based upon one or more device families. An example could be hiding UIElements that are not applicable on a device, such as in-app back buttons on a Phone.
+> This is valuable when you want to change some aspect of your apps behavior based upon one or more device families. An
+example could be hiding UIElements that are not applicable on a device, such as in-app back buttons on a Phone.
 
 ####Properties
 ````CSHARP
@@ -121,8 +132,11 @@ public bool Virtual { get; set }
 </Grid>
 ````
 
-###BackButtonBehavior
-The intent of the `BackButtonBehavior` is to add behavior to any page or view. The behavior will be triggered whenever the `BootStrapper.BackRequested` event is raised. Setting `e.Handled = true` in the code invoked by the behavior/action will prevent the system from executing a back navigation. **Note:** this behavior is typically added to a top level element as it is listening to the `BootStrapper.BackRequested` rather than element level events.
+#BackButtonBehavior
+The intent of the `BackButtonBehavior` is to add behavior to any page or view. The behavior will be triggered
+whenever the `BootStrapper.BackRequested` event is raised. Setting `e.Handled = true` in the code invoked by
+the behavior/action will prevent the system from executing a back navigation. **Note:** this behavior is typically
+added to a top level element as it is listening to the `BootStrapper.BackRequested` rather than element level events.
 > This is valuable when you want to intercept the `BootStrapper.BackRequested` and perform a specific action, then mark the event as handled. An example would be intecepting the `BootStrapper.BackRequested` event and closing a `PopUp` instead of navigating back.
 
 ####Properties
@@ -139,11 +153,13 @@ The intent of the `BackButtonBehavior` is to add behavior to any page or view. T
 </Grid>
 ````
 
-###TextBoxEnterKeyBehavior
-This is now obsolete - use `KeyBehavior` instead.
+#TextBoxEnterKeyBehavior
+This is now obsolete - use [`KeyBehavior`](#keybehavior) instead.
 
-###KeyBehavior
-The intent of the `KeyBehavior` is to add behavior to any `UIElement` that supports key events. The behavior has properties that allow the developer to specifiy whether the action is performed on key up or key down, and whether modifier keys can also be used.
+#KeyBehavior
+The intent of the `KeyBehavior` is to add behavior to any `UIElement` that supports key events. The behavior
+has properties that allow the developer to specifiy whether the action is performed on key up or key down,
+and whether modifier keys can also be used.
 > This is valuable when you wish to perform an action based upon a key press.
 
 ####Properties
@@ -177,9 +193,12 @@ public Kinds Event { get; set; } = Kinds.KeyUp;
 </TextBox>
 `````
 
-##XAML Action
+#What is a XAML Action?
+A XAML action (implementing [IAction](https://msdn.microsoft.com/en-us/library/microsoft.xaml.interactivity.iaction(v=vs.120).aspx)) does not typically listen to events, but instead takes some action - which is limited only by the
+developer's imagination.
 
-A XAML action (implementing [IAction](https://msdn.microsoft.com/en-us/library/microsoft.xaml.interactivity.iaction(v=vs.120).aspx)) does not typically listen to events, but instead takes some action - which is limited only by the developer's imagination. An example of a XAML action is the ChangePropertyAction (which is native to the framework) which changes the value of some property to a new value, typically leveraging data-binding. 
+An example of a XAML action is the ChangePropertyAction (which is native to the framework) which changes the value
+of some property to a new value, typically leveraging data-binding. 
 
 ####Syntax
 ````csharp
@@ -192,8 +211,9 @@ public sealed class MyAction : DependencyObject, IAction
 }
 ````
 
-###CloseFlyoutAction
-The intent of the `CloseFlyoutAction` is to close the first `FlyOut` parent in the Visual Tree. When invoked by a behavior, it will hunt up the XAML tree for the first `FlyOut` and set its `IsOpen` property to false. 
+#CloseFlyoutAction
+The intent of the `CloseFlyoutAction` is to close the first `FlyOut` parent in the Visual Tree. When
+invoked by a behavior, it will hunt up the XAML tree for the first `FlyOut` and set its `IsOpen` property to false. 
 > This is valuable for small forms inside a `FlyOut` and is commonly used on Submit buttons in those forms.
 
 ####Syntax
@@ -211,8 +231,9 @@ The intent of the `CloseFlyoutAction` is to close the first `FlyOut` parent in t
 </Flyout>
 ````
 
-###ConditionalAction
-The intent of the `ConditionalAction` is to prevent subsequent actions unless a condition is met. When invoked by a behavior, it will evaluate the condition and invoke child actions if the condition is met.
+#ConditionalAction
+The intent of the `ConditionalAction` is to prevent subsequent actions unless a condition is met. When
+invoked by a behavior, it will evaluate the condition and invoke child actions if the condition is met.
 > This is valuable if a child action cannot be executed until some condition is satisfied.
 
 ####Syntax
@@ -227,9 +248,11 @@ The intent of the `ConditionalAction` is to prevent subsequent actions unless a 
 </Button>
 ````
 
-###FocusAction
-The intent of the `FocusAction` is to call `Control.Focus()` on some referenced control. When invoked by a behavior, it will call Focus() and ignore if it succeed or not.
-> This is valuable in situations like Page.Load, focusing on the first element. It can also change the focus when used in conjunction with `TextBoxEnterBehavior`.
+#FocusAction
+The intent of the `FocusAction` is to call `Control.Focus()` on some referenced control. When invoked by
+a behavior, it will call Focus() and ignore if it succeed or not.
+> This is valuable in situations like Page.Load, focusing on the first element. It can also change the focus when
+used in conjunction with `TextBoxEnterBehavior`.
 
 ####Syntax
 ````XAML
@@ -249,9 +272,11 @@ The intent of the `FocusAction` is to call `Control.Focus()` on some referenced 
 </TextBox>
 `````
 
-###OpenFlyoutAction
-The intent of the `OpenFlyoutAction` is to open the FlyoutBase on the specified XAML element. When invoked by a behavior, it will look for the `FlyOut` and call `Show()`.
-> This is valuable because it can be coupled with actions like `ConditionalAction` that can prevent the `FlyOut` until a condition. Or on controls that otherwise don't support a `FlyOut`.
+#OpenFlyoutAction
+The intent of the `OpenFlyoutAction` is to open the FlyoutBase on the specified XAML element. When invoked by
+a behavior, it will look for the `FlyOut` and call `Show()`.
+> This is valuable because it can be coupled with actions like `ConditionalAction` that can prevent the `FlyOut` until
+a condition. Or on controls that otherwise don't support a `FlyOut`.
 
 ####Syntax
 ````XAML
@@ -271,8 +296,9 @@ The intent of the `OpenFlyoutAction` is to open the FlyoutBase on the specified 
 </AppBarButton>
 ````
 
-###TimeoutAction
-The intent of the `TimeoutAction` is to invoke child actions only after a specified number of seconds passes. When invoked by a behavior, a timer starts and child Actions are called once the time has passed. 
+#TimeoutAction
+The intent of the `TimeoutAction` is to invoke child actions only after a specified number of seconds passes. When
+invoked by a behavior, a timer starts and child Actions are called once the time has passed. 
 > This is valuable when you want to delay a response or invoke a secondary action after some time.
 
 ####Syntax
@@ -289,8 +315,9 @@ The intent of the `TimeoutAction` is to invoke child actions only after a specif
 </Button>
 ````
 
-###MessageDialogAction
-The intent of the `MessageDialogAction` is to display a `ContentDialog` with the specified `Title`, `Content` and option `OkText` values. 
+#MessageDialogAction
+The intent of the `MessageDialogAction` is to display a `ContentDialog` with the specified `Title`, `Content` and
+option `OkText` values. 
 > This is valuable when you want a simple way to show a notification dialog.
 
 ####Properties
@@ -316,7 +343,7 @@ public string OkText { get; set } = "Ok";
 </Button>
 ````
 
-###NavToPageAction
+#NavToPageAction
 
 > This behavior is still in development.
 
