@@ -52,7 +52,7 @@ primary and secondary buttons presented in a consistent, easy way.
 | Name | Type | Notes |
 |:---|:---|:---|
 | BackButtonVisiblity| Visibility (default: Collapsed)| This property controls the visibility of the on-canvas back button. The on-canvas back button requires the PageHeader.Frame property to be set in order to function properly.|
-| Content| object| This property allows ****for advanced scenarios for developers. With the Text property, the developer can set a simple string header. Content allows for any XAML control for a custom experience.|
+| Content| object| This property allows for advanced scenarios for developers. With the Text property, the developer can set a simple string header. Content allows for any XAML control for a custom experience.|
 | Frame| Frame| This property sets the context for the on-canvas back button. This property not only enables the back button but allows it to operate against any off-canvas frame, if desired.|
 | HeaderBackgroundBrush| Brush| This property overrides the default background of the PageHeader. This property can be applied through a style to allow developers the ability to theme their application.|
 | HeaderForegroundBrush| Brush| This property overrides the default foreground (text) of the PageHeader. This property can be applied through a style to allow developers the ability to theme their application.|
@@ -76,8 +76,6 @@ Before you can add the control, you must add the Template10.Controls namespace:
 
 With the namespace in place, add the PageHeader control to your page:
 
-> Remember that setting the Frame property on the PageHeader is important if you intend to use the Back navigation button functionality built-in to the PageHeader control.
-
 ```XAML
 <Page x:Class="Controls.MainPage"
       xmlns:controls="using:Template10.Controls">
@@ -88,6 +86,8 @@ With the namespace in place, add the PageHeader control to your page:
 
 </Page>
 ```
+
+> Remember that setting the Frame property on the PageHeader is important if you intend to use the Back navigation button functionality built-in to the PageHeader control.
 
 Your initial UI will look like this:
 
