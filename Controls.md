@@ -27,7 +27,7 @@ The control to create a common page element including header text, primary butto
 1. [Controlling the Visual States](#pageheader-controlling-the-visual-states)
 1. [Disable the Visual States](#disable-the-visual-states)
 
-## [[Inspiration|pageheader-inspiration]]
+## <a name="pageheader-inspiration"></a>Inspiration
 
 Every page needs some kind of header/title. It's the boilerplate code developers write over and over. The Template
 10 PageHeader does this. It is inspired by the design of Microsoft's MSN News app. The Template 10 PageHeader control
