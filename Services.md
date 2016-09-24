@@ -1,15 +1,18 @@
-##Services
+# Table of Contents
 
+1. [Introduction](#Introduction)
+1. [NavigationService](#navigationservice)
+1. [KeyboardService](#keyboardservice)
+1. [SettingsService](#settingsservice)
+1. [SerializationService](#serializationservice)
+
+# Introduction
 A service is a functionality wrapper, sometimes called a View Service.
 
-###Table of contents
-
-1. [NavigationService](https://github.com/Windows-XAML/Template10/wiki/Services#navigationservice)
-1. [KeyboardService](https://github.com/Windows-XAML/Template10/wiki/Services#keyboardservice)
-1. [SettingsService](https://github.com/Windows-XAML/Template10/wiki/Services#settingsservice)
-
-###NavigationService
-The intent of the `NavigationService` is to centralize `Frame` interaction and to ensure basic behaviors occur, such as calling `OnNavigatedTo` in your page's view-model before navigating to the page. The `NavigationService` is testable, because it is interface-based, and it corrects a few nuisance flaws in the native XAML `Frame`.
+# NavigationService
+The intent of the `NavigationService` is to centralize `Frame` interaction and to ensure basic behaviors occur,
+such as calling `OnNavigatedTo` in your page's view-model before navigating to the page. The `NavigationService`
+is testable, because it is interface-based, and it corrects a few nuisance flaws in the native XAML `Frame`.
 
 ````csharp
 // from inside the app.xaml.cs
@@ -29,13 +32,16 @@ nav.Navigate(typeof(Views.DetailPage), this.Value);
 
 > Using the Template 10 NavigationService ensures your app stays in sync with the BootStrapper and if you use view-models, implement INavigable, and set it as the value of your Page.DataContext, its OnNavigatedTo override will be called and passed any parameter used with Navigate(). 
 
-###KeyboardService
-The intent of the `KeyboardService` is to provide an abstracted way of reliably handling keyboard input. It was initially created to handle the back and forward gestures in the `NavigationService` but has been abstracted in this service for general use.
+# KeyboardService
+The intent of the `KeyboardService` is to provide an abstracted way of reliably handling keyboard input.
+It was initially created to handle the back and forward gestures in the `NavigationService` but has been
+abstracted in this service for general use.
 
 `documentation needed`
 
-###SettingsService
-The intent of the `SettingService` is to provide an abstracted way to interacting with service that properly supports serialization and an interface implementation for unit testing purposes.
+# SettingsService
+The intent of the `SettingService` is to provide an abstracted way to interacting with service that properly
+supports serialization and an interface implementation for unit testing purposes.
 
 ````csharp
 // from inside a view-model
@@ -47,6 +53,6 @@ The intent of the `SettingService` is to provide an abstracted way to interactin
             set { _settings.AppTheme = value ? ApplicationTheme.Light : ApplicationTheme.Dark; base.RaisePropertyChanged(); }
         }
 ````
-###SerializationService
+# SerializationService
 
 > Content needed
