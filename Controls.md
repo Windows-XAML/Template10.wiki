@@ -1,45 +1,45 @@
-##Controls
+# Table of Contents
 
-### Table of contents
+1. [PageHeader](#pageheader)
+1. [HamburgerMenu](#hamburgermenu)
+1. [CustomTitleBar](#customtitlebar)
+1. [ModalDialog](#modaldialog)
+1. [Resizer](#resizer)
 
-1. [PageHeader](https://github.com/Windows-XAML/Template10/wiki/Controls#pageheader)
-1. [HamburgerMenu](https://github.com/Windows-XAML/Template10/wiki/Controls#hamburgermenu)
-1. [CustomTitleBar](https://github.com/Windows-XAML/Template10/wiki/Controls#customtitlebar)
-1. [ModalDialog](https://github.com/Windows-XAML/Template10/wiki/Controls#modaldialog)
-1. [Resizer](https://github.com/Windows-XAML/Template10/wiki/Controls#resizer)
-
-#PageHeader
+# PageHeader
 The control to create a common page element including header text, primary buttons, and secondary buttons. 
 
 ![](http://i.imgur.com/BFG3pSB.png)
 
-1. [Inspiration](https://github.com/Windows-XAML/Template10/wiki/Controls#inspiration)
-1. [CommandBar](https://github.com/Windows-XAML/Template10/wiki/Controls#commandbar)
-1. [Key Features](https://github.com/Windows-XAML/Template10/wiki/Controls#key-features)
-1. [Properties](https://github.com/Windows-XAML/Template10/wiki/Controls#properties)
-1. [Syntax](https://github.com/Windows-XAML/Template10/wiki/Controls#syntax)
-1. [Customization](https://github.com/Windows-XAML/Template10/wiki/Controls#customization)
-1. [Navigation](https://github.com/Windows-XAML/Template10/wiki/Controls#navigation)
-1. [Built-in behavior](https://github.com/Windows-XAML/Template10/wiki/Controls#built-in-behavior)
-1. [Overriding built-in behavior](https://github.com/Windows-XAML/Template10/wiki/Controls#overriding-built-in-behavior)
-1. [Commands](https://github.com/Windows-XAML/Template10/wiki/Controls#commands)
-1. [Phone versus Desktop](https://github.com/Windows-XAML/Template10/wiki/Controls#phone-versus-desktop)
-1. [PageHeader and the HamburgerMenu](https://github.com/Windows-XAML/Template10/wiki/Controls#pageheader-and-the-hamburgermenu)
-1. [Visual States for the Hamburger Button](https://github.com/Windows-XAML/Template10/wiki/Controls#visual-states-for-the-hamburger-button)
-1. [Controlling the Visual States](https://github.com/Windows-XAML/Template10/wiki/Controls#controlling-the-visual-states)
-1. [Disable the Visual States](https://github.com/Windows-XAML/Template10/wiki/Controls#disable-the-visual-states)
+1. [Inspiration](#pageheader-inspiration)
+1. [CommandBar](#commandbar)
+1. [Key features](#pageheader-key-features)
+1. [Properties](#properties)
+1. [Syntax](#pageheader-syntax)
+1. [Customization](#pageheader-customization)
+1. [Navigation](#navigation)
+1. [Built-in behavior](#built-in-behavior)
+1. [Overriding built-in behavior](#overriding-built-in-behavior)
+1. [Commands](#commands)
+1. [Phone versus Desktop](#phone-versus-desktop)
+1. [PageHeader and the HamburgerMenu](#pageheader-and-the-hamburgermenu)
+1. [Visual States for the Hamburger Button](#visual-states-for-the-hamburger-button)
+1. [Controlling the Visual States](#pageheader-controlling-the-visual-states)
+1. [Disable the Visual States](#disable-the-visual-states)
 
+## [[Inspiration|pageheader-inspiration]]
 
-
-## Inspiration
-
-Every page needs some kind of header/title. It's the boilerplate code developers write over and over. The Template 10 PageHeader does this. It is inspired by the design of Microsoft's MSN News app. The Template 10 PageHeader control is 90% representative of the that implementation, but not identical. You'll like it.
+Every page needs some kind of header/title. It's the boilerplate code developers write over and over. The Template
+10 PageHeader does this. It is inspired by the design of Microsoft's MSN News app. The Template 10 PageHeader control
+is 90% representative of that implementation, but not identical. You'll like it.
 
 ## CommandBar
 
-In Universal Windows Platform the CommandBar control can be placed anywhere - not just top and bottom, like in Windows 8.x. PageHeader is a UI control that extends the CommandBar. The PageHeader allows developers to create a uniform page UI with primary and secondary buttons presented in a consistent, easy way.
+In Universal Windows Platform, the CommandBar control can be placed anywhere - not just top and bottom like in Windows 8.x.
+PageHeader is a UI control that extends the CommandBar. The PageHeader allows developers to create a uniform page UI with
+primary and secondary buttons presented in a consistent, easy way.
 
-## Key features
+## [[Key features|pageheader-key-features]]
 
 - Support for Primary buttons/commands (always visible)
 - Support for Secondary buttons/commands (hidden until the ellipse is tapped)
@@ -47,7 +47,7 @@ In Universal Windows Platform the CommandBar control can be placed anywhere - no
 - Standard on-canvas forward button, wired to navigate
 - Easy look & feel style customization
 
-## Properties
+## [[Properties|pageheader-properties]]
 
 | Name | Type | Notes |
 |:---|:---|:---|
@@ -63,7 +63,7 @@ In Universal Windows Platform the CommandBar control can be placed anywhere - no
 | VisualStateNormalMinWidth| integer| This property indicates the width when the Normal Visual State will be applied. This Visual State has no visual impact on the PageHeader other than removing the effects of the VisualStateNarrowMinWidth property.|
 | EllipsisVisibility| Visibility (default: Auto)| By default is set to Auto.  If either Primary or Secondary has children Ellipsis will be shown. This can be force hidden by setting to Collapsed.
 
-## Syntax
+## [[Syntax|pageheader-syntax]]
 
 Before you can add the control, you must add the Template10.Controls namespace:
 
@@ -93,7 +93,7 @@ Your initial UI will look like this:
 
 ![](http://i.imgur.com/BFG3pSB.png)
 
-##Customization
+## [[Customization|pageheader-customization]]
 
 The easiest customization properties of the PageHeader control are:
 
@@ -118,35 +118,45 @@ Your custom UI will look like this:
 
 ![](http://i.imgur.com/xvwCFXf.png)
 
-##Navigation
+## Navigation
 
-Built-in navigation is a handy PageHeader behavior. The BackButtonVisibility property lets the developer turn this functionality on. Then, the back button has its own logic to hide itself (discussed below). 
+Built-in navigation is a handy PageHeader behavior. The BackButtonVisibility property lets the developer turn this
+functionality on. Then, the back button has its own logic to hide itself (discussed below). 
 
 Specifically:
 
-1. The developer is responsible to connect the PageHeader control to the XAML Frame using the PageHeader.Frame property. Without it, the PageHeader does not know the context of the navigation stack. 
+1. The developer is responsible to connect the PageHeader control to the XAML Frame using the `PageHeader.Frame` property.
+Without it, the PageHeader does not know the context of the navigation stack. 
 
-1. The Back button will only display if there are pages in the BackStack. For example, the user will never see the back button on the main page of the application, since the back stack is empty.
+1. The Back button will only display if there are pages in the BackStack. For example, the user will never see the back
+button on the main page of the application, since the back stack is empty.
 
-1. The developer may choose to let the operating system draw a back button in the chrome of the application. This can be set using the Bootstrapper.ShowShellBackButton property. When the shell-drawn back button is visible, the PageHeader's on-canvas back button will not be visible. 
+1. The developer may choose to let the operating system draw a back button in the chrome of the application. This can be
+set using the `Bootstrapper.ShowShellBackButton` property. When the shell-drawn back button is visible, the PageHeader's
+on-canvas back button will not be visible. 
 
 - When DeviceFamily=Desktop + Mode=Mouse, the shell-drawn back button is in the application's title bar. 
 - When DeviceFamily=Desktop + Mode=Touch, the shell-drawn back button is in the task bar.
 - When DeviceFamily=Mobile, the shell-drawn back button is in the navigation bar.
 
-Note: When (DevideFamily=Desktop + Mode=Touch) or (DeviceFamily=Mobile) setting the PageHeader BackButtonVisibility property has no effect. The shell-drawn back button is always visible.
+Note: When (DeviceFamily=Desktop + Mode=Touch) or (DeviceFamily=Mobile) setting the `PageHeader.BackButtonVisibility`
+property has no effect. The shell-drawn back button is always visible.
 
-##Built-in behavior
+## Built-in behavior
 
-Clicking the on-canvas or the shell-drawn back button is automatically handled by Template 10. It will Frame.GoBack automatically. If there is no where to go back, the on-canvas button will no longer be visible. In this state, the shell-drawn back button will be visible; it does not auto-hide. Clicking the shell-drawn back button in this state will have variable behavior.
+Clicking the on-canvas or the shell-drawn back button is automatically handled by Template 10. It will `Frame.GoBack`
+automatically. If there is nowhere to go back, the on-canvas button will no longer be visible. In this state, the
+shell-drawn back button will be visible; it does not auto-hide. Clicking the shell-drawn back button in this state
+will have variable behavior.
 
 - When DeviceFamily=Desktop + Mode=Mouse, clicking the back button will do nothing. 
 - When DeviceFamily=Desktop + Mode=Touch, clicking the back button will show the start menu.
 - When DeviceFamily=Mobile, clicking the back button will show the next open app.
 
-##Overriding built-in behavior
+## Overriding built-in behavior
 
-The developer might want to handle BackRequested behavior manually. To do override the native behavior, handle the Bootstrapper.BackRequested event and (optionally) set args.Handled to true. 
+The developer might want to handle BackRequested behavior manually. To do override the native behavior, handle
+the `Bootstrapper.BackRequested` event and (optionally) set `args.Handled` to true. 
 
 ```XAML
 <Page x:Class="Controls.MainPage"
@@ -163,7 +173,7 @@ The on-canvas back button would look like this:
 
 ![](http://i.imgur.com/rKLWSCm.png)
 
-##Commands
+## Commands
 
 The PageHeader control extends the standard XAML CommandBar control.
 
@@ -199,7 +209,7 @@ The resulting PageHeader with buttons looks like this:
 
 ![](http://i.imgur.com/NYQTfCg.png)
 
-##Phone versus Desktop
+## Phone versus Desktop
 
 From a UI point of view, the size of the PageHeader control can be very different when DeviceFamily=Desktop versus DeviceFamily=Mobile. As such, on mobile you should privilege the secondary commands and add as primary commands no more than four buttons; otherwise, when space is limited, primary buttons are not visible in your UI. In addition, when you are designing your UI, you must remember the space taken by the text/title of your page. In such cases it might make sense to have even fewer primary buttons. 
 
@@ -209,23 +219,25 @@ Here's a comparison to consider:
 
 ![](http://i.imgur.com/3KUiKFs.png)
 
-##PageHeader and the HamburgerMenu
+## PageHeader and the HamburgerMenu
 
 The PageHeader control is the perfect companion for the HamburgerMenu control (also part of Template 10). 
 
-> In this case, a developer would typically choose to set the PageHeader.HeaderBackground property to match the HamburgerMenu.HamburgerBackground property. 
+> In this case, a developer would typically choose to set the `PageHeader.HeaderBackground` property to match
+the `HamburgerMenu.HamburgerBackground` property. 
 
-##Visual States for the Hamburger Button
+## Visual States for the Hamburger Button
 
 The PageHeader control has two built-in visual states - VisualStateNarrow and VisualStateNormal. These have been specifically created to support the HamburgerMenu control which has the identical visual states. 
 
-1. The PageHeader's VisualStateNarrow effects the UI in only one way, it shifts the Text of the control 48 pixels to the right. This provides the on-screen real estate required to display the stand alone hamburger button. 
+1. The PageHeader's VisualStateNarrow affects the UI in only one way, it shifts the Text of the control 48 pixels to the right. This provides the on-screen real estate required to display the stand alone hamburger button. 
 
-2. The PageHeader's VisualStateNormal effects the UI in no way, other than removing the effects applied by the PageHeader's VisualStateNarrow - effectively shifting the Text left 48 pixels. 
+2. The PageHeader's VisualStateNormal affects the UI in no way, other than removing the effects applied by the PageHeader's VisualStateNarrow - effectively shifting the Text left 48 pixels. 
 
-##Controlling the Visual States
+## [[Controlling the Visual States|pageheader-controlling-the-visual-states]]
 
-You can control the PageHeader's visual states by defining the minimum widths that triggers them. The **VisualStateNarrowMinWidth** and **VisualStateNormalMinWidth** properties accomplish this.
+You can control the PageHeader's visual states by defining the minimum widths that triggers them. The
+`VisualStateNarrowMinWidth` and `VisualStateNormalMinWidth` properties accomplish this.
 
 You can apply these values like this:
 
@@ -241,17 +253,22 @@ You can apply these values like this:
 </Page>
 ```
 
-In the case above, when the width of the window is greater than 0 effective pixels but less than 800, the VisualStateNarrow visual state will be triggered. Concurrently, when the width of the window is equal to or greater than 800 effective pixels, the VisualStateNormal visual state will be triggered - shifted the PageHeader.Text 48 pixels to the right. 
+In the case above, when the width of the window is greater than 0 effective pixels but less than 800, the
+VisualStateNarrow visual state will be triggered. Concurrently, when the width of the window is equal to or greater
+than 800 effective pixels, the VisualStateNormal visual state will be triggered - shifting the `PageHeader.Text` 48 pixels
+to the right. 
 
-> Remember: to achieve the best result, the VisualStateNarrowMinWidth property of the HamburgerMenu control should be set to the same value.
+> Remember: to achieve the best result, the `VisualStateNarrowMinWidth` property of the HamburgerMenu control should be set to the same value.
 
 Here's how your UI will behave:
 
 ![](http://i.imgur.com/07deVoH.gif)
 
-##Disable the Visual States
+## Disable the Visual States
 
-Some developers may not want the Narrow View State to be applied to the PageHeader. This will certainly be true if the developer is not implementing the hamburger button. In this case, setting the ViewStateNarrowMinWidth to the value of -1 will cause it to never qualify and never be applied.
+Some developers may not want the Narrow View State to be applied to the PageHeader. This will certainly be true if
+the developer is not implementing the hamburger button. In this case, setting the `ViewStateNarrowMinWidth` to the
+value of -1 will cause it to never qualify and never be applied.
 
 You would handle this scenario like this:
 
@@ -265,21 +282,37 @@ You would handle this scenario like this:
 
 </Page>
 ```
-#HamburgerMenu 
+# HamburgerMenu 
 
 The control to create a hamburger menu based navigation pattern in your application.
 
 ![](http://i.imgur.com/YXAtzYy.png)
 
-##Inspiration
+1. [Inspiration](#hamburgermenu-inspiration)
+1. [SplitView](#splitview)
+1. [Key features](#hamburgermenu-key-features)
+1. [Properties](#hamburgermenu-properties)
+1. [Syntax](#hamburgermenu-syntax)
+1. [Customization](#hamburgermenu-customization)
+1. [Buttons](#buttons)
+1. [Implementing a shell](#implementing-a-shell)
+1. [PageHeader and the HamburgerMenu](#hamburgermenu-and-the-pageheader)
+1. [Visual States for the HamburgerMenu](#visual-states-for-the-hamburgermenu)
+1. [Controlling the Visual States](#hamburgermenu-controlling-the-visual-states)
 
-The Hamburger Menu approach is one of the most widely used navigation pattern nowadays in mobile applications and websites. It's made by panel, which is usually hidden, that contains the links to browse through the different sections of the applications. By tapping a button, the user is able to show or hide the panel, so that he can quickly jump from one section to another. The name of this navigation pattern comes from the icon that is used to show / hide the panel: three lines, one on top of the other, which resemble a hamburger placed in the middle of two pieces of bread.
+## [[Inspiration|hamburgermenu-inspiration]]
+
+The Hamburger Menu approach is one of the most widely used navigation pattern nowadays in mobile applications and
+websites. It is made by using a panel, which is usually hidden, that contains the links to browse through the different
+sections of the applications. By tapping a button, the user is able to show or hide the panel, so that he can quickly
+jump from one section to another. The name of this navigation pattern comes from the icon that is used to show / hide
+the panel: three lines, one on top of the other, which resemble a hamburger placed in the middle of two pieces of bread.
 
 Hamburger Menu is one of the many navigation patterns available in Windows 10 and it's effective when your application has multiple and separate sections.
 
-##SplitView
+## SplitView
 
-The Universal Windows Platform has added a new control called **SplitView** to implement hamburger menu navigation's patterns. The goal of the SplitView control is to leave the maximum freedom to the developer, since it simply takes care of splitting the page in two sections:
+The Universal Windows Platform has added a new control called `SplitView` to implement hamburger menu navigation's patterns. The goal of the SplitView control is to leave the maximum freedom to the developer, since it simply takes care of splitting the page in two sections:
 
 - A panel, which can be placed in any margin of the page and that can behave in multiple ways (always visible, manually activated by the user, etc.)
 - The main content of the page: typically, when the user selects one of the items in the panel, the main section is reloaded to display the selected page.
@@ -288,15 +321,15 @@ The downside of this freedom is that, if you want to implement a "standard hambu
 
 The HamburgerMenu control helps you to quickly implement this kind of experience.
 
-##Key features
+## [[Key features|hamburgermenu-key-features]]
 
 - Support for Primary buttons / commands (displayed at the top of the panel; they provide access to the most frequently used sections of the application)
-- Support for Secondary buttons / commands (displayed at the bottom of the panel with, optionally, a separator; they provide access to the least frequently used sections of th application).
+- Support for Secondary buttons / commands (displayed at the bottom of the panel with, optionally, a separator; they provide access to the least frequently used sections of the application)
 - Built-in styles to quickly create the navigation buttons for the different sections of the application
 - Easy look & feel style customization
 - Works best with the PageHeader control
 
-##Properties
+## [[Properties|hamburgermenu-properties]]
 | Name | Type | Notes |
 |:---|:---|:---|
 | HamburgerBackground| SolidColorBrush| This property controls the background color of the button used to show / hide the panel of the hamburger menu. |
@@ -305,7 +338,7 @@ The HamburgerMenu control helps you to quickly implement this kind of experience
 | NavButtonBackground| SolidColorBrush| This property controls the background color of the button connected to the currently selected section. |
 | NavButtonForeground| SolidColorBrush| This property controls the foreground color of the button connected to the currently selected section. |
 | SecondarySeparator| SolidColorBrush| This property controls the color of the separator line which is added before the secondary commands. |
-| NavigationService| SolidColorBrush| This property holds a reference to the NavigationService instance provided by Template10. It's required to handle the navigation between the different sections of the application. |
+| NavigationService| NavigationService| This property holds a reference to the [`NavigationService`](./Services#navigationservice) instance provided by Template10. It's required to handle the navigation between the different sections of the application. |
 | PrimaryButtons| IEnumerable| This property allows developers to add in the panel the main sections of the application, which are displayed at the top. Each section is represented with a `HamburgerButtonInfo` control, which offers some built in features like predefined styles, automaticatic navigation, etc. |
 | SecondaryButtons| IEnumerable| This property works in the same way of the PrimaryButtons one, but it's used to add to the panel the secondary sections of the applications, which are displayed on the bottom. |
 | IsOpen| bool| This property controls the visibility of the panel. |
@@ -315,7 +348,7 @@ The HamburgerMenu control helps you to quickly implement this kind of experience
 | VisualStateNarrowMinWidth| integer| This property indicates the width when the Narrow Visual State will be applied. This Visual State does only one thing, it completely hides the panel when the window is too small (like on a smarpthone). |
 | VisualStateNormalMinWidth| integer| This property indicates the width when the Normal Visual State will be applied. In this state, the SplitView control is displayed in Minimal mode. |
 
-##IMPLEMENTATION 
+## [[Syntax|hamburgermenu-syntax]]
 
 Before you can add the control, you must add the Template10.Controls namespace:
 
@@ -347,16 +380,16 @@ public sealed partial class Shell : Page
 
 You'll understand better how to pass a reference to the NavigationService object to a page in the next sections, when we'll discuss how to embed the HamburgerMenu into a shell.
 
-##Customization
+## [[Customization|hamburgermenu-customization]]
 
 The easiest customization properties of the HamburgerMenu control are:
 
-- **HamburgerBackground** to define the background color of the button used to show / hide the panel.
-- **HamburgerForeground** to define the foreground color of the button used to show / hide the panel.
-- **NavAreaBackground** to define the background color of the panel.
-- **NavButtonBackground** to define the background color of the highlighted section in the panel.
-- **NavButtonForeground** to define the foreground color of the highlighted section.
-- **SecondarySeparator** to define the color of the separator which is added before the secondary buttons.
+- `HamburgerBackground` to define the background color of the button used to show / hide the panel.
+- `HamburgerForeground` to define the foreground color of the button used to show / hide the panel.
+- `NavAreaBackground` to define the background color of the panel.
+- `NavButtonBackground` to define the background color of the highlighted section in the panel.
+- `NavButtonForeground` to define the foreground color of the highlighted section.
+- `SecondarySeparator` to define the color of the separator which is added before the secondary buttons.
 
 For example, the following code:
 
@@ -374,16 +407,16 @@ will create the following result:
 
 ![](http://i.imgur.com/tFrrdA7.png)
 
-##Buttons
+## Buttons
 
 The HamburgerMenu control offers an easy way to define the sections of your applications, by providing two categories of buttons:
 
 - PrimaryButtons are displayed at the top of the panel and they are used to provide to the user quick access to the most used sections of the application.
 - SecondaryButtons are displayed at the bottom of the panel and, as such, they are used to provide to the user access to the less frequently used sections of the applications (like Settings).
 
-The original SplitView control allows developers to add, into the panel, arbitrary XAML, without any constraint. However, it doesn't provide built-in controls to quickly recreate the buttons you can find, for example, in the MSN News app.
+The original SplitView control allows developers to add, into the panel, arbitrary XAML without any constraint. However, it doesn't provide built-in controls to quickly recreate the buttons you can find, for example, in the MSN News app.
 
-Template10 provides a specific control for this purpose, called **HamburgerButtonInfo**, which derives from the **RadioButton** control. RadioButton is the best choice for this scenario since:
+Template10 provides a specific control for this purpose, called `HamburgerButtonInfo`, which derives from the `RadioButton` control. RadioButton is the best choice for this scenario since:
 
 - It already handles the fact that the current selected item should be highlighted.
 - It already supports mutual selection: if one of the buttons in the group is selected, all the other are automatically unselected.
@@ -429,15 +462,15 @@ Here is how a sample HamburgerMenu implementation looks like:
 
 The HamburgerButtonInfo control has the following properties:
 
-- **PageType** is a reference to the page type connected to the section. When the user taps on this button, he will be automatically redirected to that page.
-- **PageParameter** is an optional parameter which can be passed to the destination page and retrieved using the **OnNavigatedTo()** event handler.
-- **ClearHistory** is a boolean. When it's set to true, the navigation to the selected page will also clear the back stack. This is tipically applied to the button connected to the main page of the application, to avoid circular navigations.
+- `PageType` is a reference to the page type connected to the section. When the user taps on this button, he will be automatically redirected to that page.
+- `PageParameter` is an optional parameter which can be passed to the destination page and retrieved using the `OnNavigatedTo()` event handler.
+- `ClearHistory` is a boolean. When it's set to true, the navigation to the selected page will also clear the back stack. This is typically applied to the button connected to the main page of the application, to avoid circular navigations.
 
-The look & feel of the button is up to the developer, who can use an arbitrary XAML to define its layout. The sample shows a standard implementation using a symbol (with the **SymbolIcon** control) and a label (with a **TextBlock** control). This implementation makes easier to recreate the look & feel of many native application: when the panel is closed, only the symbol will be displayed; when the panel is opened, both the symbol and the label will be displayed.
+The look & feel of the button is up to the developer, who can use an arbitrary XAML to define its layout. The sample shows a standard implementation using a symbol (with the `SymbolIcon` control) and a label (with a `TextBlock` control). This implementation makes easier to recreate the look & feel of many native application: when the panel is closed, only the symbol will be displayed; when the panel is opened, both the symbol and the label will be displayed.
  
 ![](http://i.imgur.com/xYkujJ3.png)
 
-##Implementing a shell
+## Implementing a shell
 
 The HamburgerMenu is a XAML control and, as such, can be placed in any page of the application. However, since it's used to provide a global navigation pattern, it's unlikely that it will be placed in just one page of the application. To provide a seamless experience, you would need to place the same control in every page of your application. However, this approach would have many downsides: redundancy, harder to mantain, etc.
 
@@ -488,7 +521,7 @@ The first step is to add a new XAML page in your project, which will contain jus
 </Page>
 ```
 
-The only operation to do in code behind is, as we've previously seen, to assign the NavigationService property of the HamburgerMenu control:
+The only operation to do in code-behind is, as we've previously seen, to assign the NavigationService property of the HamburgerMenu control:
 
 ```C#
 public sealed partial class Shell : Page
@@ -505,7 +538,7 @@ Now we need to:
 1. Define this new page as main content of the application's window, in replacement of the standard Frame
 2. Pass a reference to the NavigationService to the page, so that it can be assigned to the HamburgerMenu control
 
-Both objectives can be achieved in the bootstrapper class, which provides a method called **OnInitializeAsync()** that is invoked every time the app is initialized, right before triggering the navigation to main page. Here is how we can override this method for our purpose:
+Both objectives can be achieved in the bootstrapper class, which provides a method called `OnInitializeAsync()` that is invoked every time the app is initialized, right before triggering the navigation to main page. Here is how we can override this method for our purpose:
 
 ```C#
 sealed partial class App : BootStrapper
@@ -530,23 +563,23 @@ sealed partial class App : BootStrapper
 }
 ```
 
-**Window.Current.Content** is the property that holds a reference to the main frame of the application. By default, it simply contains a new instance of the Frame class. For our scenario, we need to override this behavior and to assign to the property a new instance of the page we've created to act as a shell.
+`Window.Current.Content` is the property that holds a reference to the main frame of the application. By default, it simply contains a new instance of the Frame class. For our scenario, we need to override this behavior and to assign to the property a new instance of the page we've created to act as a shell.
 
-To get a reference to the NavigationService we need for the HamburgerMenu control we use a method, provided by the BootStrapper class, called **NavigationServiceFactory**: we pass the returned object to the constructor of the shell page.
+To get a reference to the NavigationService we need for the HamburgerMenu control we use a method, provided by the BootStrapper class, called `NavigationServiceFactory`: we pass the returned object to the constructor of the shell page.
 
-After these changes, we'll notice that the application, at startup, will be indeed redirected to the main page (as per the navigation triggered in the **OnStartAsync()** method), but the HamburgerMenu control defined in the shell page will be visible too.
+After these changes, we'll notice that the application, at startup, will be indeed redirected to the main page (as per the navigation triggered in the `OnStartAsync()` method), but the HamburgerMenu control defined in the shell page will be visible too.
 
-##PageHeader and the HamburgerMenu
-The HamburgerMenu control is a great companion of the PageHeader one, also provided by Template10. You can learn more about how to use them together in the [PageHeader documentation](https://github.com/Windows-XAML/Template10/wiki/PageHeader#pageheader-and-the-hamburgermenu)
+## [[PageHeader and the HamburgerMenu|hamburgermenu-and-the-pageheader]]
+The HamburgerMenu control is a great companion of the PageHeader one, also provided by Template10. You can learn more about how to use them together in the [PageHeader documentation](#pageheader).
 
-##Visual States for the HamburgerMenu
+## Visual States for the HamburgerMenu
 
 The HamburgerMenu control has two built-in visual states - VisualStateNormal and VisualStateNarrow. 
 
 1. In VisualStateNormal, the HamburgerMenu applies the Minimal layout to the SplitView control. It means that the full panel is closed, but it's always visible in minimal mode, which means that only the icons of the buttons are visible.
 2. In VisualStateNarrow, the HamburgerMenu is completely hidden, except for the Hamburger button that shows / hides the panel.
 
-##Controlling visual states
+## [[Controlling the Visual States|hamburgermenu-controlling-the-visual-states]]
 
 You can control the HamburgerMenu's visual states by defining the minimum widths that triggers them. The VisualStateNarrowMinWidth and VisualStateNormalMinWidth properties accomplish this.
 
@@ -568,19 +601,24 @@ In the case above, when the width of the window is greater than 0 effective pixe
 
 ![](http://i.imgur.com/uRfQur0.gif)
 
-#CustomTitleBar
+# CustomTitleBar
 The control to provide the means to customize the application `TitleBar`.
 
-## Inspiration
+1. [Inspiration](#customtitlebar-inspiration)
+1. [Key features](#customtitlebar-key-features)
+1. [Properties](#customtitlebar-properties)
+1. [Syntax](#customtitlebar-syntax)
+
+## [[Inspiration|customtitlebar-inspiration]]
 
 Every app has a `TitleBar` and most designers enjoy branding as much of the application visuals as possible. The out of the box customization experience requires a fair degree of effort to achieve this, so the `CustomTitleBar` control endeavors to simplify that.
 
-## Key features
+## [[Key features|customtitlebar-key-features]]
 
 - Easy way to specify if the application extends rendering into the `TitleBar` area.
 - Easy look & feel style customization
 
-## Properties
+## [[Properties|customtitlebar-properties]]
 
 | Name | Type | Notes |
 |:---|:---|:---|
@@ -598,7 +636,7 @@ Every app has a `TitleBar` and most designers enjoy branding as much of the appl
 | InactiveBackgroundColor| Brush| The background color of the `TitleBar` when the application is inactive. |
 | InactiveForegroundColor| Brush| The foreground color of the `TitleBar` when the application is inactive. |
 
-## Syntax
+## [[Syntax|customtitlebar-syntax]]
 
 Before you can use the control, you should specify your desired colors in App.xaml:
 
@@ -633,19 +671,24 @@ foreach (var resource in Application.Current.Resources
     control.Style = resource.Value as Style;
 }
 ````
-#ModalDialog 
+# ModalDialog 
 The control to provide the means to display a Modal dialog in your application.
 
-## Inspiration
+1. [Inspiration](#modaldialog-inspiration)
+1. [Key features](#modaldialog-key-features)
+1. [Properties](#modaldialog-properties)
+1. [Syntax](#modaldialog-syntax)
+
+## [[Inspiration|modaldialog-inspiration]]
 
 Almost every app has the need to display some form of a Modal Dialog - a UI element that blocks interaction with the rest of an application until either the user has dismissed it or some application task has completed.
 
-## Key features
+## [[Key features|modaldialog-key-features]]
 
 - Easy way to display content on top of the rest of the application UI and an opacity layer that blocks access to UI elements displayed "beneath" the `ModalContent`.
 - Easy look & feel style customization
 
-## Properties
+## [[Properties|modaldialog-properties]]
 
 | Name | Type | Notes |
 |:---|:---|:---|
@@ -656,8 +699,7 @@ Almost every app has the need to display some form of a Modal Dialog - a UI elem
 | ModalBackground| Brush | The background color for the dialog. |
 | ModalContent| UIElement | The content to be displayed in the modal dialog when open. |
 
-
-## Syntax
+## [[Syntax|modaldialog-syntax]]
 ````XAML
 <Controls:ModalDialog x:Name="BusyModal" CanBackButtonDismiss="False" DisableBackButtonWhenModal="True">
     <Controls:ModalDialog.ModalContent>
@@ -673,13 +715,17 @@ Almost every app has the need to display some form of a Modal Dialog - a UI elem
 
 ````
 
-#Resizer 
+# Resizer 
 A container that will size the a single UIElement by dragging a customizable thumb control.
 
-## Inspiration
+1. [Inspiration](#resizer-inspiration)
+1. [Properties](#resizer-properties)
+1. [Syntax](#resizer-syntax)
+
+## [[Inspiration|resizer-inspiration]]
 You have all seen web sites that provide the ability to stretch a textbox to give you more room to type - well this control can provide the same capability for the TextBox, Image and more!
 
-## Properties
+## [[Properties|resizer-properties]]
 
 | Name | Type | Notes |
 |:---|:---|:---|
@@ -688,7 +734,7 @@ You have all seen web sites that provide the ability to stretch a textbox to giv
 |GrabberSize |Size | The size of the grabber control. |
 |GrabberBrush| Brush| The color of the grabber control. |
 
-## Syntax
+## [[Syntax|resizer-syntax]]
 
 The `ResizerControl` can be styled:
 ````XAML
