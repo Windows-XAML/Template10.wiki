@@ -1,4 +1,4 @@
-#Table of Contents
+# Table of Contents
 
 1. [Introduction](#introduction)
 1. [Properties, methods and overrides](#properties-methods-and-overrides)
@@ -13,7 +13,7 @@
 1. [Modal dialog](#modal-dialog)
 1. [Dependency injection](#dependency-injection)
 
-#Introduction
+# Introduction
 Bootstrapper (Library/Common/Bootstrapper.cs) is responsible for the core capabilities of Template 10. It derives from Application, and is implemented in your app in the App.xaml/App.xaml.cs files. 
 
 Its responsibilities include:
@@ -51,7 +51,7 @@ namespace Sample
 
 > This implementation comes from the blank template. You can install all templates through the Visual Studio extension gallery. Simply search for "Template 10".
 
-#Properties, methods and overrides
+# Properties, methods and overrides
 
 ````csharp
 // show shell button when necessary
@@ -106,9 +106,9 @@ Dictionary<T, Type> PageKeys<T>() where T : struct, IConvertible;
 INavigable ResolveForPage(Page page, NavigationService navigationService);
 ````
 
-#Splash page
+# Splash page
 
-Your app has a limited number of seconds (currently 10s) to activate before the platform automatically, punitively terminates your app. This means, costly operations cannot be front-loaded at app startup. A common work-around is the extended splash screen. This view mimics the default splash screen while executing long-running startup tasks. 
+Your app has a limited number of seconds (currently 10s) to activate before the platform automatically, punitively terminates your app. This means costly operations cannot be front-loaded at app startup. A common work-around is the extended splash screen. This view mimics the default splash screen while executing long-running startup tasks. 
 
 In the **Bootstrapper**, identify your extended splash factory, like this:
 
@@ -132,7 +132,7 @@ sealed partial class App : Template10.Common.BootStrapper
 
 > This implementation comes from the minimal template. You can install all templates through the Visual Studio extension gallery. Simply search for "Template 10".
 
-#Root frame
+# Root frame
 
 The Bootstrapper automatically creates your app's root frame. However, the developer can intercept this by creating their own root frame in the OnInitializeAsync() override. Why? Sometimes, like when using the Hamburger Menu, you want a custom root to your application. If you want to do this, you can do something like this:
 
@@ -151,9 +151,13 @@ public override UIElement CreateRootElement(IActivatedEventArgs e)
 
 > This implementation comes from the hamburger template. You can install all templates through the Visual Studio extension gallery. Simply search for "Template 10".
 
-#Navigation service
+# Navigation service
 
-The navigation service is documented in the services wiki, however, the important thing to know here is that Template 10 relies on every XAML frame control to have a companion Template 10 navigation service. The Bootstrapper creates the root frame using several methods in concert: `InitializeFrameAsync` -> `CreateRootFrame` & `NavigationServiceFactory` -> `CreateNavigationService`. Developers can intercept this process along several steps:
+The navigation service is documented in the [Services documentation](./Services#navigationservice), however, the important thing to know here is that Template 10 relies on every XAML frame control to have a companion Template 10 navigation service. The Bootstrapper creates the root frame using several methods in concert:
+
+`InitializeFrameAsync` -> `CreateRootFrame` & `NavigationServiceFactory` -> `CreateNavigationService`
+
+Developers can intercept this process along several steps:
 
 1. Override `CreateRootFrame` - the return type of this override is a XAML Frame. If default content, properties, or registration in your app is custom, you can implement it here.
 1. Override `CreateNavigationService` - the return type of this override is a Template 10 INavigationService. If it is necessary for you to create the service in a special way, including mocking, do it here.
@@ -169,7 +173,7 @@ public override Task OnStartAsync(StartKind startKind, IActivatedEventArgs args)
  
 > Note: the root frame and the subsequent navigation service are created after the OnInitializeAsync override is called by the Bootstrapper. See below.
 
-#Activation paths
+# Activation paths
 
 The Bootstrapper seals away many of the overrides that ship with the out-of-the-box Application class. Where a standard UWP app overrides `OnActivated()`, `OnLaunched()`, and several other activation variations, Template 10 simplifies the startup pipeline to the following:
 
@@ -226,7 +230,7 @@ public override Task OnStartAsync(StartKind startKind, IActivatedEventArgs args)
 
 > The code above is from the Toast and Tiles sample project.
 
-#Suspension management
+# Suspension management
 
 With UWP, an app may be suspended into memory at any time. Suspended apps may be terminated, due to resource constraints, at any time. Handling these states, their transitions, and providing a seamless user experience is the responsibility of the developer. Template 10 helps automate this.
 
@@ -261,13 +265,13 @@ In addition to those automatic operations, a developer may also use:
 1. `OnSuspendingAsync()` in Bootstrapper is an override that is called after the OnNavigatedFrom() methods in every view-model are called. With whatever time remains, the developer can implement global logic to handle suspension.
 1. `OnResume()` is in Bootstrapper is an override that is called when the application is resuming. A developer can check cache for staleness or anything else that makes sense, and is important to the specific application. The developer does NOT need to restore navigation state, unless they have introduced a custom navigation pattern. In addition to standard suspension, resume from prelaunch may also be handled here.
  
-#Window wrapper
+# Window wrapper
 
 The window wrapper class is documented elsewhere, however, it is important to understand what each window wrapper maps to a  window. The platform refers to this as a view, but since we call XAML pages views, this is confusing. We do not mean XAML view, in this case, we mean something that has a title bar. Something we typically call a window. 
 
 Since an app can have more than one window, there can also be more than one window wrapper. The Bootstrapper keeps track of the creation of windows and adds them to the static `ActiveWindows` collection in the window wrapper class. This occurs in the WindowCreated overload which is not available to developers using Bootstrapper. 
 
-#Window created
+# Window created
 
 If this is an important part of the lifecycle to your app, your code can handle the Bootstrapper's `WindowCreated` event, which will include the `WindowCreatedEventArgs` from the original override. This is an edge case most developers will not need.  
 
@@ -289,13 +293,13 @@ protected sealed override void OnWindowCreated(WindowCreatedEventArgs args)
 }
 ````
 
-#Dispatcher wrapper
+# Dispatcher wrapper
 
 The dispatcher wrapper is documented elsewhere, however, here's the summary: the XAML CoreDispatcher is how an operation that is off the UI thread can execute an operation on the UI thread. The dispatcher is generally not available to non-UI threads, but can be accessed in Template 10 through the current window wrapper. The dispatcher wrapper, however, is really just a series of helper methods intended to make dispatching code simpler.
 
-#Modal dialog
+# Modal dialog
 
-The modal dialog control is documented elsewhere, however, it's important to understand that it is used to display one of two content. The main content or the overlaying content, meant/intended to be an overlay of some kind, or a modal dialog. An example of this might be a login form or a busy indicator.  
+The modal dialog control is [documented elsewhere](./Controls#modaldialog), however, it's important to understand that it is used to display one of two content. The main content or the overlaying content, meant/intended to be an overlay of some kind, or a modal dialog. An example of this might be a login form or a busy indicator.  
 
 The Bootstrapper automatically wraps the root frame in a modal dialog. It exposes this through the `Bootstrapper.ModalDialog` property. Here, a developer can set their own ModalContent and the ModalDialog's IsModal value. 
 
@@ -320,11 +324,11 @@ public override Task OnInitializeAsync(IActivatedEventArgs args)
 }
 ````
 
-#Dependency injection
+# Dependency injection
 
 Dependency injection is a common design pattern that Template 10 supports, but does not natively implement. That being said, Template 10 enables dependency injection specifically with Bootstrapper.`ResolveForPage()`. Overriding this method, allows a developer to inject (or return) any `INavigable` view-model into a page immediately after initial navigation, while still maintaining the standard navigation pipeline.
 
-1.- In App.xaml.cs ovverride ResolveForPage to resolve your ViewModel:
+1. In App.xaml.cs ovverride ResolveForPage to resolve your ViewModel:
 
 ````csharp
  public override INavigable ResolveForPage(Page page, NavigationService navigationService)
@@ -341,7 +345,7 @@ Dependency injection is a common design pattern that Template 10 supports, but d
 }
 ````
 
-2.- Clean The Page XAML, remove '`<Page.DataContext>`' section and leave xaml.cs like:
+2. Clean The Page XAML, remove '`<Page.DataContext>`' section and leave xaml.cs like:
 
 ````csharp
 public sealed partial class MainPage : Page
@@ -354,7 +358,8 @@ public sealed partial class MainPage : Page
     }
 }
 ````
-3.- Now you are ready to inject your dependencies in your ViewModel's constructor:
+
+3. Now you are ready to inject your dependencies in your ViewModel's constructor:
 ````csharp
 public MainPageViewModel(IMyService myService)
 {
@@ -362,6 +367,3 @@ public MainPageViewModel(IMyService myService)
     // Etcetera...
 }
 ````
-
-
-// ENDOFFILE
