@@ -39,7 +39,7 @@ In Universal Windows Platform, the CommandBar control can be placed anywhere - n
 PageHeader is a UI control that extends the CommandBar. The PageHeader allows developers to create a uniform page UI with
 primary and secondary buttons presented in a consistent, easy way.
 
-## [[Key features|pageheader-key-features]]
+## <a name="pageheader-key-features"></a>Key features
 
 - Support for Primary buttons/commands (always visible)
 - Support for Secondary buttons/commands (hidden until the ellipse is tapped)
@@ -47,7 +47,7 @@ primary and secondary buttons presented in a consistent, easy way.
 - Standard on-canvas forward button, wired to navigate
 - Easy look & feel style customization
 
-## [[Properties|pageheader-properties]]
+## <a name="pageheader-properties"></a>Properties
 
 | Name | Type | Notes |
 |:---|:---|:---|
@@ -63,7 +63,7 @@ primary and secondary buttons presented in a consistent, easy way.
 | VisualStateNormalMinWidth| integer| This property indicates the width when the Normal Visual State will be applied. This Visual State has no visual impact on the PageHeader other than removing the effects of the VisualStateNarrowMinWidth property.|
 | EllipsisVisibility| Visibility (default: Auto)| By default is set to Auto.  If either Primary or Secondary has children Ellipsis will be shown. This can be force hidden by setting to Collapsed.
 
-## [[Syntax|pageheader-syntax]]
+## <a name="pageheader-syntax"></a>Syntax
 
 Before you can add the control, you must add the Template10.Controls namespace:
 
@@ -93,7 +93,7 @@ Your initial UI will look like this:
 
 ![](http://i.imgur.com/BFG3pSB.png)
 
-## [[Customization|pageheader-customization]]
+## <a name="pageheader-customization"></a>Customization
 
 The easiest customization properties of the PageHeader control are:
 
@@ -182,7 +182,7 @@ PageHeader offers two categories of commands:
 1. PrimaryCommands are always visible.
 2. SecondaryCommands are hidden by default.
  
-The most common control is **AppBarButton**. This represents a button with a label and an icon. You manage interaction by either handling the button's Click event or bind to the Command property for apps using the MVVM design pattern. 
+The most common control is `AppBarButton`. This represents a button with a label and an icon. You manage interaction by either handling the button's Click event or bind to the Command property for apps using the MVVM design pattern. 
 
 The following sample code shows how to define a set of commands:
 
@@ -234,7 +234,7 @@ The PageHeader control has two built-in visual states - VisualStateNarrow and Vi
 
 2. The PageHeader's VisualStateNormal affects the UI in no way, other than removing the effects applied by the PageHeader's VisualStateNarrow - effectively shifting the Text left 48 pixels. 
 
-## [[Controlling the Visual States|pageheader-controlling-the-visual-states]]
+## <a name="pageheader-controlling-the-visual-states"></a>Controlling the Visual States
 
 You can control the PageHeader's visual states by defining the minimum widths that triggers them. The
 `VisualStateNarrowMinWidth` and `VisualStateNormalMinWidth` properties accomplish this.
@@ -300,7 +300,7 @@ The control to create a hamburger menu based navigation pattern in your applicat
 1. [Visual States for the HamburgerMenu](#visual-states-for-the-hamburgermenu)
 1. [Controlling the Visual States](#hamburgermenu-controlling-the-visual-states)
 
-## [[Inspiration|hamburgermenu-inspiration]]
+## <a name="hamburgermenu-inspiration"></a>Inspiration
 
 The Hamburger Menu approach is one of the most widely used navigation pattern nowadays in mobile applications and
 websites. It is made by using a panel, which is usually hidden, that contains the links to browse through the different
@@ -321,7 +321,7 @@ The downside of this freedom is that, if you want to implement a "standard hambu
 
 The HamburgerMenu control helps you to quickly implement this kind of experience.
 
-## [[Key features|hamburgermenu-key-features]]
+## <a name="hamburgermenu-key-features"></a>Key features
 
 - Support for Primary buttons / commands (displayed at the top of the panel; they provide access to the most frequently used sections of the application)
 - Support for Secondary buttons / commands (displayed at the bottom of the panel with, optionally, a separator; they provide access to the least frequently used sections of the application)
@@ -329,7 +329,7 @@ The HamburgerMenu control helps you to quickly implement this kind of experience
 - Easy look & feel style customization
 - Works best with the PageHeader control
 
-## [[Properties|hamburgermenu-properties]]
+## <a name="hamburgermenu-properties"></a>Properties
 | Name | Type | Notes |
 |:---|:---|:---|
 | HamburgerBackground| SolidColorBrush| This property controls the background color of the button used to show / hide the panel of the hamburger menu. |
@@ -348,7 +348,7 @@ The HamburgerMenu control helps you to quickly implement this kind of experience
 | VisualStateNarrowMinWidth| integer| This property indicates the width when the Narrow Visual State will be applied. This Visual State does only one thing, it completely hides the panel when the window is too small (like on a smarpthone). |
 | VisualStateNormalMinWidth| integer| This property indicates the width when the Normal Visual State will be applied. In this state, the SplitView control is displayed in Minimal mode. |
 
-## [[Syntax|hamburgermenu-syntax]]
+## <a name="hamburgermenu-syntax"></a>Syntax
 
 Before you can add the control, you must add the Template10.Controls namespace:
 
@@ -380,7 +380,7 @@ public sealed partial class Shell : Page
 
 You'll understand better how to pass a reference to the NavigationService object to a page in the next sections, when we'll discuss how to embed the HamburgerMenu into a shell.
 
-## [[Customization|hamburgermenu-customization]]
+## <a name="hamburgermenu-customization"></a>Customization
 
 The easiest customization properties of the HamburgerMenu control are:
 
@@ -569,7 +569,7 @@ To get a reference to the NavigationService we need for the HamburgerMenu contro
 
 After these changes, we'll notice that the application, at startup, will be indeed redirected to the main page (as per the navigation triggered in the `OnStartAsync()` method), but the HamburgerMenu control defined in the shell page will be visible too.
 
-## [[PageHeader and the HamburgerMenu|hamburgermenu-and-the-pageheader]]
+## <a name="hamburgermenu-and-the-pageheader"></a>PageHeader and the HamburgerMenu
 The HamburgerMenu control is a great companion of the PageHeader one, also provided by Template10. You can learn more about how to use them together in the [PageHeader documentation](#pageheader).
 
 ## Visual States for the HamburgerMenu
@@ -579,7 +579,7 @@ The HamburgerMenu control has two built-in visual states - VisualStateNormal and
 1. In VisualStateNormal, the HamburgerMenu applies the Minimal layout to the SplitView control. It means that the full panel is closed, but it's always visible in minimal mode, which means that only the icons of the buttons are visible.
 2. In VisualStateNarrow, the HamburgerMenu is completely hidden, except for the Hamburger button that shows / hides the panel.
 
-## [[Controlling the Visual States|hamburgermenu-controlling-the-visual-states]]
+## <a name="hamburgermenu-controlling-the-visual-states"></a>Controlling the Visual States
 
 You can control the HamburgerMenu's visual states by defining the minimum widths that triggers them. The VisualStateNarrowMinWidth and VisualStateNormalMinWidth properties accomplish this.
 
@@ -609,16 +609,16 @@ The control to provide the means to customize the application `TitleBar`.
 1. [Properties](#customtitlebar-properties)
 1. [Syntax](#customtitlebar-syntax)
 
-## [[Inspiration|customtitlebar-inspiration]]
+## <a name="customtitlebar-inspiration"></a>Inspiration
 
 Every app has a `TitleBar` and most designers enjoy branding as much of the application visuals as possible. The out of the box customization experience requires a fair degree of effort to achieve this, so the `CustomTitleBar` control endeavors to simplify that.
 
-## [[Key features|customtitlebar-key-features]]
+## <a name="customtitlebar-key-features"></a>Key features
 
 - Easy way to specify if the application extends rendering into the `TitleBar` area.
 - Easy look & feel style customization
 
-## [[Properties|customtitlebar-properties]]
+## <a name="customtitlebar-properties"></a>Properties
 
 | Name | Type | Notes |
 |:---|:---|:---|
@@ -636,7 +636,7 @@ Every app has a `TitleBar` and most designers enjoy branding as much of the appl
 | InactiveBackgroundColor| Brush| The background color of the `TitleBar` when the application is inactive. |
 | InactiveForegroundColor| Brush| The foreground color of the `TitleBar` when the application is inactive. |
 
-## [[Syntax|customtitlebar-syntax]]
+## <a name="customtitlebar-syntax></a>Syntax
 
 Before you can use the control, you should specify your desired colors in App.xaml:
 
@@ -679,16 +679,16 @@ The control to provide the means to display a Modal dialog in your application.
 1. [Properties](#modaldialog-properties)
 1. [Syntax](#modaldialog-syntax)
 
-## [[Inspiration|modaldialog-inspiration]]
+## <a name="modaldialog-inspiration"></a>Inspiration
 
 Almost every app has the need to display some form of a Modal Dialog - a UI element that blocks interaction with the rest of an application until either the user has dismissed it or some application task has completed.
 
-## [[Key features|modaldialog-key-features]]
+## <a name="modaldialog-key-features"></a>Key features
 
 - Easy way to display content on top of the rest of the application UI and an opacity layer that blocks access to UI elements displayed "beneath" the `ModalContent`.
 - Easy look & feel style customization
 
-## [[Properties|modaldialog-properties]]
+## <a name="modaldialog-properties"><a/>Properties
 
 | Name | Type | Notes |
 |:---|:---|:---|
@@ -699,7 +699,7 @@ Almost every app has the need to display some form of a Modal Dialog - a UI elem
 | ModalBackground| Brush | The background color for the dialog. |
 | ModalContent| UIElement | The content to be displayed in the modal dialog when open. |
 
-## [[Syntax|modaldialog-syntax]]
+## <a name="modaldialog-syntax"></a>Syntax
 ````XAML
 <Controls:ModalDialog x:Name="BusyModal" CanBackButtonDismiss="False" DisableBackButtonWhenModal="True">
     <Controls:ModalDialog.ModalContent>
@@ -722,10 +722,10 @@ A container that will size the a single UIElement by dragging a customizable thu
 1. [Properties](#resizer-properties)
 1. [Syntax](#resizer-syntax)
 
-## [[Inspiration|resizer-inspiration]]
+## <a name="resizer-inspiration"></a>Inspiration
 You have all seen web sites that provide the ability to stretch a textbox to give you more room to type - well this control can provide the same capability for the TextBox, Image and more!
 
-## [[Properties|resizer-properties]]
+## <a name="resizer-properties"></a>Properties
 
 | Name | Type | Notes |
 |:---|:---|:---|
@@ -734,7 +734,7 @@ You have all seen web sites that provide the ability to stretch a textbox to giv
 |GrabberSize |Size | The size of the grabber control. |
 |GrabberBrush| Brush| The color of the grabber control. |
 
-## [[Syntax|resizer-syntax]]
+## <a name="resizer-syntax"></a>Syntax
 
 The `ResizerControl` can be styled:
 ````XAML
