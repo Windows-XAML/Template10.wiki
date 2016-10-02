@@ -636,7 +636,7 @@ Every app has a `TitleBar` and most designers enjoy branding as much of the appl
 | InactiveBackgroundColor| Brush| The background color of the `TitleBar` when the application is inactive. |
 | InactiveForegroundColor| Brush| The foreground color of the `TitleBar` when the application is inactive. |
 
-## <a name="customtitlebar-syntax></a>Syntax
+## <a name="customtitlebar-syntax"></a> Syntax
 
 Before you can use the control, you should specify your desired colors in App.xaml:
 
