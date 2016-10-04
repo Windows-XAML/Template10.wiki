@@ -4,10 +4,12 @@
     - [Template 10 Philosophy and Other Information](https://github.com/Windows-XAML/Template10/wiki#template-10-philosophy-and-other-information)
     - [Is Template 10 right for me?](https://github.com/Windows-XAML/Template10/wiki#is-template-10-right-for-me)
     - [Known Issues with Template10](https://github.com/Windows-XAML/Template10/wiki#known-issues-with-template10)
+* [Getting Started with Template 10](https://github.com/Windows-XAML/Template10/wiki/Getting-Started)
 * Template 10 Templates
     - [Blank Template](https://github.com/Windows-XAML/Template10/wiki/Blank-Template)
     - [Minimal Template](https://github.com/Windows-XAML/Template10/wiki/Minimal-Template)
     - [Hamburger Template](https://github.com/Windows-XAML/Template10/wiki/Hamburger-Template)
+    - [Fixing missing assemblies](https://github.com/Windows-XAML/Template10/wiki/Fixing-Missing-Assemblies)
 * [Behaviors and Actions](https://github.com/Windows-XAML/Template10/wiki/Behaviors-and-Actions)
     - [EllipsisBehavior](https://github.com/Windows-XAML/Template10/wiki/Behaviors-and-Actions#ellipsisbehavior)
     - [NavButtonBehavior](https://github.com/Windows-XAML/Template10/wiki/Behaviors-and-Actions#navbuttonbehavior)
