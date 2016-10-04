@@ -40,12 +40,12 @@ Template 10 templates share the Template 10 library in NuGet. This hosts the ser
 1. [Bootstrapper](./Bootstrapper)
 1. [Controls](./Controls)
 1. [Converters](./Converters)
-1. [Navigation Cache](./Navigation-Cache)
 1. [Services](./Services)
 1. [Code Snippets](./Snippets)
 
 ## Hints, tips and other useful documentation
 
+1. [Navigation Cache](./Navigation-Cache)
 1. [Document Encoding](./Document-Encoding)
 1. [Multiple Views](./Multiple-Views)
 
