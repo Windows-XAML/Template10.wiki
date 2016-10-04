@@ -14,40 +14,33 @@
 
 Template 10 is a set of Visual Studio project templates. They sling-shot developer productivity by getting ~80% of the boilerplate stuff delivered in the template - things like navigation, suspension, and even a Hamburger control. 
 
-1. `Template 10 (Blank)` project template ([link](https://visualstudiogallery.msdn.microsoft.com/60bb885a-44e9-4cbf-a380-270803b3f6e5))
-1. `Template 10 (Minimal)` project template ([link](https://visualstudiogallery.msdn.microsoft.com/60bb885a-44e9-4cbf-a380-270803b3f6e5))
-1. `Template 10 (Hamburger)` project template ([link](https://visualstudiogallery.msdn.microsoft.com/60bb885a-44e9-4cbf-a380-270803b3f6e5))
-
-Template 10 is intended for Window XAML apps written in C#. You can install Template 10 by searching for "Template 10" in the Visual Studio 2015 Extension Manager. Once installed, Template 10 templates will show up in the New Project dialog.
-
-Template 10 templates share the Template 10 library in NuGet. This hosts the serviceable code and keeps the templates simple. It's a library that our templates or existing projects can include in their apps. 
-
-1. `Template 10 (library)` in NuGet ([link](http://www.nuget.org/packages/Template10/))
+Template 10 is intended for Window XAML apps written in C#.
 
 # Template 10 Documentation 
 
-[Microsoft Virtual Academy Template 10 Training Videos](https://mva.microsoft.com/en-US/training-courses/getting-started-with-template-10-16336)
+- [Microsoft Virtual Academy Template 10 Training Videos](https://mva.microsoft.com/en-US/training-courses/getting-started-with-template-10-16336)
+- [Getting started with Template 10](./Getting-Started)
 
 ## Template 10 Templates
 
-1. [Blank Template](./Blank-Template)
-1. [Minimal Template](./Minimal-Template)
-1. [Hamburger Template](./Hamburger-Template)
+- [Blank Template](./Blank-Template)
+- [Minimal Template](./Minimal-Template)
+- [Hamburger Template](./Hamburger-Template)
 
 ## Template 10 Functionality
 
-1. [Behaviors and Actions](./Behaviors-and-Actions)
-1. [Bootstrapper](./Bootstrapper)
-1. [Controls](./Controls)
-1. [Converters](./Converters)
-1. [Services](./Services)
+- [Behaviors and Actions](./Behaviors-and-Actions)
+- [Bootstrapper](./Bootstrapper)
+- [Controls](./Controls)
+- [Converters](./Converters)
+- [Services](./Services)
 
 ## Hints, tips and other useful documentation
 
-1. [Code Snippets](./Snippets)
-1. [Navigation Cache](./Navigation-Cache)
-1. [Document Encoding](./Document-Encoding)
-1. [Multiple Views](./Multiple-Views)
+- [Code Snippets](./Snippets)
+- [Navigation Cache](./Navigation-Cache)
+- [Document Encoding](./Document-Encoding)
+- [Multiple Views](./Multiple-Views)
 
 # Template 10 Philosophy and Other Information
 ## Credit where credit is due
@@ -60,28 +53,28 @@ The philosophy is this: we want you do it our way unless you want to do it your 
 
 **Here are some of our conventions:**
 
-1. We put views (XAML files) in a /Views folder (and ns)
-1. We only have one view-model for one view
-1. We put our view-models in a /ViewModels folder (and ns)
-1. We use OnNavigatedTo in view-models, not pages
-1. We put our models in a /Models folder (and ns)
-1. We often use the façade pattern with our models
-1. We navigate using a NavigationService
-1. We communicate with a Messenger
-1. We like Dependency Injection
-1. We use Template 10 ;-)
+- We put views (XAML files) in a /Views folder (and ns)
+- We only have one view-model for one view
+- We put our view-models in a /ViewModels folder (and ns)
+- We use OnNavigatedTo in view-models, not pages
+- We put our models in a /Models folder (and ns)
+- We often use the façade pattern with our models
+- We navigate using a NavigationService
+- We communicate with a Messenger
+- We like Dependency Injection
+- We use Template 10 ;-)
 
 ## What's in Template 10?
 
-1. There are [controls](./Controls)
-1. There are [behaviors](./Behaviors-And-Actions)
-1. There are [services](./Services)
-1. There are [converters](./Converters)
-1. There are MVVM classes (BindableBase, DelegateCommand, and ViewModelBase)
-1. There are utility classes (Template.Utils)
-1. There are project templates ([Blank](./Blank-Template), [Minimal](./Minimal-Template), [Hamburger](./Hamburger-Template))
-1. There is a [NuGet package](http://nuget.org/packages/template10)
-1. There are samples, many samples!
+- There are [controls](./Controls)
+- There are [behaviors](./Behaviors-And-Actions)
+- There are [services](./Services)
+- There are [converters](./Converters)
+- There are MVVM classes (BindableBase, DelegateCommand, and ViewModelBase)
+- There are utility classes (Template.Utils)
+- There are project templates ([Blank](./Blank-Template), [Minimal](./Minimal-Template), [Hamburger](./Hamburger-Template))
+- There is a [NuGet package](http://nuget.org/packages/template10)
+- There are samples, many samples!
 
 ## Does Template 10 require MVVM?
 
@@ -91,20 +84,20 @@ No. Though it's difficult to imagine any XAML app not using model-view-view-mode
 
 ## Where have I heard about Template 10?
 
-1. On Microsoft Virtual Academy's Developer's Guide to Windows 10 
-1. On Microsoft official Windows 10 Hands-on-Labs 
-1. At the Microsoft Windows 10 Tour events
-1. In Microsoft Press Windows 10 exam-prep books 
+- On Microsoft Virtual Academy's Developer's Guide to Windows 10 
+- On Microsoft official Windows 10 Hands-on-Labs 
+- At the Microsoft Windows 10 Tour events
+- In Microsoft Press Windows 10 exam-prep books 
 
 ## Who's contributing to Template 10?
 
-1. Jerry Nixon, co-author of Developer's Guide to Windows 10.
-2. Daren May, co-author of official Windows 10 hands on labs.
-3. Robert Evans, lead field engineer and consultant for Windows apps.
-4. Microsoft (PFE) premier field engineers, worldwide.
-5. Internal Microsoft product teams who contribute and advise.
-5. Internal Microsoft platform teams who contribute and advise.
-6. Community developers, like you, who submit pull requests all the time.
+- Jerry Nixon, co-author of Developer's Guide to Windows 10.
+- Daren May, co-author of official Windows 10 hands on labs.
+- Robert Evans, lead field engineer and consultant for Windows apps.
+- Microsoft (PFE) premier field engineers, worldwide.
+- Internal Microsoft product teams who contribute and advise.
+- Internal Microsoft platform teams who contribute and advise.
+- Community developers, like you, who submit pull requests all the time.
 
 # Is Template 10 right for me?
 
@@ -116,3 +109,4 @@ There are a couple of known issues with Template 10 v1.1.10.
  - On initial load, the state of the HamburgerMenu can be incorrect (in some instances).
  - HamburgerButtonInfo.Visibility defaults to Visible when the HamburgerMenu is full screen.
  - The HamburgerMenu's initial color is transparent, which looks stupid.
+
