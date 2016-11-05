@@ -1,21 +1,20 @@
-# Converters
+# Table of Contents
 
 Template10 ships with a collection of useful converters that you can use in your application.
 - [StringFormatConverter](#stringformatconverter)
 - [ValueWhenConverter](#valuewhenconverter)
 - [ChangeTypeConverter](#changetypeconverter)
 
-## <a name="stringformatconverter" /> StringFormatConverter
-
+# StringFormatConverter
 This converter can take in a value and format it using format strings provided as either a parameter or property of the converter.  
 
-1. Formatting Types in .NET: [here](https://msdn.microsoft.com/en-us/library/26etazsy.aspx)
-1. Standard Date/Time Format Strings: [here](http://msdn.microsoft.com/en-us/library/az4se3k1.aspx)
-1. Custom Date/Time Format Strings: [here](http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx)
-1. Standard Numeric Format Strings: [here](http://msdn.microsoft.com/en-us/library/dwhawy9k.aspx)
-1. Custom Numeric Format Strings: [here](http://msdn.microsoft.com/en-us/library/0c899ak8.aspx)
+- Formatting Types in .NET: [here](https://msdn.microsoft.com/en-us/library/26etazsy.aspx)
+- Standard Date/Time Format Strings: [here](http://msdn.microsoft.com/en-us/library/az4se3k1.aspx)
+- Custom Date/Time Format Strings: [here](http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx)
+- Standard Numeric Format Strings: [here](http://msdn.microsoft.com/en-us/library/dwhawy9k.aspx)
+- Custom Numeric Format Strings: [here](http://msdn.microsoft.com/en-us/library/0c899ak8.aspx)
 
-### <a name="stringformatconverter_implementation" /> Implementation
+## Implementation
 
 You can add this control as a Resource to another XAML element:
 
@@ -35,11 +34,11 @@ With the resource in place, you can use the resource as the **Converter** when b
 <TextBlock Text="{Binding ValueProperty, Converter={StaticResource ValueConverter}" />
 ````
 
-## <a name="valuewhenconverter" /> ValueWhenConverter
+# ValueWhenConverter
 
 This converter can display data from one of two binary choices.  If the data being bound is equivalent to the **When** property of the converter, then the result of the binding will be the **Value** property of the converter.  If they are not equivalent, the result of the binding will be the **Otherwise** converter.
 
-### Properties
+## Properties
 
 | Name | Type | Notes |
 |:---|:---|:---|
@@ -47,7 +46,7 @@ This converter can display data from one of two binary choices.  If the data bei
 | Value| object | This object is the result of the binding conversion if the originally bound value is equivalent to the value of the **When** property.|
 | Otherwise| object | This object is the result of the binding conversion if the originally bound value is **NOT** equivalent to the value of the **When** property.|
 
-### Implementation
+## Implementation
 
 You can add this binding as a Resource to another XAML element.
 
@@ -83,11 +82,11 @@ With the resource in place, you can use the resource as the **Converter** when b
 	</converters:ValueWhenConverter.Otherwise>
 </converters:ValueWhenConverter>
 ```
-## <a name="changetypeconverter" /> ChangeTypeConverter
+# ChangeTypeConverter
 
 This converter can convert the type used in a binding - this is especially helpful when using the x:Bind syntax to bind a strongly-typed property in a View Model to a XAML control property that is declared as `object` - such as the `SelectedItem` on a `ListView`.
 
-### Syntax
+## Syntax
 ````XAML
 <Page.Resources>
     <converters:ChangeTypeConverter x:Key="TypeConverter"/>
