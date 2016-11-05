@@ -70,7 +70,7 @@ The philosophy is this: we want you do it our way unless you want to do it your 
 - There are [behaviors](./Behaviors-And-Actions)
 - There are [services](./Services)
 - There are [converters](./Converters)
-- There are MVVM classes (BindableBase, DelegateCommand, and ViewModelBase)
+- There are [MVVM classes](./MVVM) (BindableBase, DelegateCommand, and ViewModelBase)
 - There are utility classes (Template.Utils)
 - There are project templates ([Blank](./Blank-Template), [Minimal](./Minimal-Template), [Hamburger](./Hamburger-Template))
 - There is a [NuGet package](http://nuget.org/packages/template10)
@@ -78,9 +78,10 @@ The philosophy is this: we want you do it our way unless you want to do it your 
 
 ## Does Template 10 require MVVM?
 
-No. Though it's difficult to imagine any XAML app not using model-view-view-model, there is nothing in Template 10 that requires you to use it. Template 10 is compatible with any MVVM framework.
+No. Though it's difficult to imagine any XAML app not using model-view-view-model, there is nothing in Template 10 that requires
+you to use it. Template 10 is compatible with any MVVM framework.
 
-> To leverage other MVVM frameworks, simply inherit from Template10.Mvvm.ViewModelBase or implement Template10.Services.NavigationService.INavigable. This enables OnNavigatedTo/From in your view-models.
+See the [MVVM documentation](./MVVM) for more information.
 
 ## Where have I heard about Template 10?
 
