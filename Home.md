@@ -51,10 +51,10 @@ The philosophy is this: we want you do it our way unless you want to do it your 
 - There are [services](./Services)
 - There are [converters](./Converters)
 - There are [MVVM classes](./MVVM) (BindableBase, DelegateCommand, and ViewModelBase)
-- There are utility classes (Template.Utils)
+- There are [utility classes](./Utils)
 - There are project templates ([Blank](./Blank-Template), [Minimal](./Minimal-Template), [Hamburger](./Hamburger-Template))
 - There is a [NuGet package](http://nuget.org/packages/template10)
-- There are samples, many samples!
+- There are [samples, many samples](https://github.com/Windows-XAML/Template10/tree/master/Samples)!
 
 ## Does Template 10 require MVVM?
 
