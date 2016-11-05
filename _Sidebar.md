@@ -1,8 +1,8 @@
 * [Home](./)
-    - [What is Template 10?](./wiki#what-is-template-10)
-    - [Template 10 Documentation](./wiki#template-10-documentation)
-    - [Template 10 Philosophy and Other Information](./wiki#template-10-philosophy-and-other-information)
-    - [Is Template 10 right for me?](./wiki#is-template-10-right-for-me)
+    - [What is Template 10?](./Home#what-is-template-10)
+    - [Template 10 Documentation](./Home#template-10-documentation)
+    - [Template 10 Philosophy and Other Information](./Home#template-10-philosophy-and-other-information)
+    - [Is Template 10 right for me?](./Home#is-template-10-right-for-me)
     - [Known Issues with Template10](https://github.com/Windows-XAML/Template10/issues)
 * [Getting Started with Template 10](./Getting-Started)
 * Template 10 Templates
