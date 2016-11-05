@@ -17,30 +17,10 @@ Template 10 is a set of Visual Studio project templates. They sling-shot develop
 Template 10 is intended for Window XAML apps written in C#.
 
 # Template 10 Documentation 
+If you want some video training about Template 10, please see the [Microsoft Virtual Academy Template 10 Training Videos](https://mva.microsoft.com/en-US/training-courses/getting-started-with-template-10-16336).
 
-- [Microsoft Virtual Academy Template 10 Training Videos](https://mva.microsoft.com/en-US/training-courses/getting-started-with-template-10-16336)
-- [Getting started with Template 10](./Getting-Started)
-
-## Template 10 Templates
-
-- [Blank Template](./Blank-Template)
-- [Minimal Template](./Minimal-Template)
-- [Hamburger Template](./Hamburger-Template)
-
-## Template 10 Functionality
-
-- [Behaviors and Actions](./Behaviors-and-Actions)
-- [Bootstrapper](./Bootstrapper)
-- [Controls](./Controls)
-- [Converters](./Converters)
-- [Services](./Services)
-
-## Hints, tips and other useful documentation
-
-- [Code Snippets](./Snippets)
-- [Navigation Cache](./Navigation-Cache)
-- [Document Encoding](./Document-Encoding)
-- [Multiple Views](./Multiple-Views)
+For Template 10 documentation, please refer to the sidebar ---> as this avoids the need to duplicate listing the pages
+here :).
 
 # Template 10 Philosophy and Other Information
 ## Credit where credit is due
