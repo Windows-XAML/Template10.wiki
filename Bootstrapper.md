@@ -128,33 +128,8 @@ public override Task OnStartAsync(StartKind startKind, IActivatedEventArgs args)
 > The code above is from the Toast and Tiles sample project.
 
 # Splash page
-
-Your app has a limited number of seconds (currently 10s) to activate before the platform automatically and punitively terminates
-your app. This means costly operations cannot be front-loaded at app startup. A common work-around is the extended splash screen.
-This view mimics the default splash screen while executing long-running startup tasks. 
-
-In the **Bootstrapper**, identify your extended splash factory like this:
-
-````csharp
-sealed partial class App : Template10.Common.BootStrapper
-{
-    public App()
-    {
-        InitializeComponent();
-        SplashFactory = (e) => new Views.Splash(e);
-    }
-
-    // runs only when not restored from state
-    public override async Task OnStartAsync(StartKind startKind, IActivatedEventArgs args)
-    {
-        // TODO: do your long-running work here
-        await NavigationService.NavigateAsync(typeof(Views.MainPage));
-    }
-}
-````
-
-> This implementation comes from the minimal template. You can install all templates through the Visual Studio extension gallery.
-Simply search for "Template 10".
+See the [SplashScreen](./SplashScreen) documentation for an explanation of what Template 10 and particularly the
+BootStrapper does to help you with the execution of long-running startup tasks.
 
 # Root frame
 
