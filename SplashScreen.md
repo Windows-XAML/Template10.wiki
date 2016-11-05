@@ -5,20 +5,29 @@ which the user interface is then displayed.
 
 Template 10 makes the process simpler by providing a mechanism to display the extended splash screen at the appropriate point.
 
-To make use of this feature, have the following line in the App constructor:
+To make use of this feature, declare SplashFactory as in the `App` constructor example below:
 
 ````csharp
-public App()
+sealed partial class App : Template10.Common.BootStrapper
 {
-    ...
-    SplashFactory = (e) => new Views.Splash(e);
-    ...
+    public App()
+    {
+        InitializeComponent();
+        SplashFactory = (e) => new Views.Splash(e);
+    }
+
+    // runs only when not restored from state
+    public override async Task OnStartAsync(StartKind startKind, IActivatedEventArgs args)
+    {
+        // TODO: do your long-running work here
+        await NavigationService.NavigateAsync(typeof(Views.MainPage));
+    }
 }
 ````
 
 What you are specifying here is a view that defines the look of your splash screen. An example of such a view can be found in
-the [Minimal template](./Minimal-Template). The splash screen in this template displays a `ProgressRing` below the SplashScreen.png
-asset.
+the [Minimal template](./Minimal-Template) which is where this sample code was copied from. The splash screen in this
+template displays a `ProgressRing` below the SplashScreen.png asset but you can define Splash.xaml however you like.
 
 Any long running tasks, or initialisation code, can then be executed in `OnStartAsync`. Note that this is **not** run if the
 app is restoring from state.
