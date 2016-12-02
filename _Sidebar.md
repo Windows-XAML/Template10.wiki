@@ -4,7 +4,7 @@
     - [Template 10 Philosophy and Other Information](./Home#template-10-philosophy-and-other-information)
     - [Is Template 10 right for me?](./Home#is-template-10-right-for-me)
     - [Known Issues with Template10](https://github.com/Windows-XAML/Template10/issues)
-* [Getting Started with Template 10](./Getting-Started)
+* [Getting Started](./Getting-Started)
 * Template 10 Templates
     - [Blank Template](./Blank-Template)
     - [Minimal Template](./Minimal-Template)
