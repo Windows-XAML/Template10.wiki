@@ -17,7 +17,7 @@
     - [BackButtonBehavior](./Behaviors-and-Actions#backbuttonbehavior)
     - [KeyBehavior](./Behaviors-and-Actions#keybehavior)
     - [CloseFlyoutAction](./Behaviors-and-Actions#closeflyoutaction)
-    - [ConditionalAction](./wiki/Behaviors-and-Actions#conditionalaction)
+    - [ConditionalAction](./Behaviors-and-Actions#conditionalaction)
     - [FocusAction](./Behaviors-and-Actions#focusaction)
     - [OpenFlyoutAction](./Behaviors-and-Actions#openflyoutaction)
     - [TimeoutAction](./Behaviors-and-Actions#timeoutaction)
