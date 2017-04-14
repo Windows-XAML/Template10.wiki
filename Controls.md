@@ -2,7 +2,7 @@
 
 - [CustomTitleBar](#customtitlebar)
 - [HamburgerButtonInfo](#hamburgerbuttoninfo)
-- [HamburgerButtonTemplateSelected](#hamburgerbuttontemplateselected)
+- [HamburgerButtonTemplateSelector](#hamburgerbuttontemplateselector)
 - [HamburgerMenu](#hamburgermenu)
 - [ModalDialog](#modaldialog)
 - [PageHeader](#pageheader)
@@ -134,7 +134,7 @@ The look & feel of the button is up to the developer, who can use an arbitrary X
  
 ![](http://i.imgur.com/xYkujJ3.png)
 
-# HamburgerButtonTemplateSelected
+# HamburgerButtonTemplateSelector
 This is a template selector rather than a control but it is intended to allow different templates to be specified for the different
 button types that can be assigned in the HamburgerButtonInfo control. As such, this is here for completeness.
 
@@ -142,7 +142,7 @@ Here is the implementation from HamburgerMenu.xaml:
 
 ````XAML
 <ItemsControl.ItemTemplateSelector>
-    <local:HamburgerButtonTemplateSelected CommandTemplate="{StaticResource NavCommandButtonTemplate}"
+    <local:HamburgerButtonTemplateSelector CommandTemplate="{StaticResource NavCommandButtonTemplate}"
                                             LiteralTemplate="{StaticResource NavButtonLiteralTemplate}"
                                             ToggleTemplate="{StaticResource NavToggleButtonTemplate}" />
 </ItemsControl.ItemTemplateSelector>
