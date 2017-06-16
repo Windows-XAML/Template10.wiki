@@ -27,7 +27,7 @@ the Templates pack) but this hasn't yet been finished.
 To add the snippets to your copy of Visual Studio, start by clicking Tools > Snippet Manager. Make sure that the selected
 language is **CSharp** then click on the **Add** button. Find the downloaded sources for Template 10 then find this directory:
 
-*Template10 (Installer)\Template10.VSIX (Snippet Pack)\Snippets\CSharp\Template10*
+*VisualStudio\Vsix\Snippets\CSharp*
 
 When you've navigated to this folder, click on **Select folder**.
 
